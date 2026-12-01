@@ -159,7 +159,7 @@ Answers are hidden by default - click a question to reveal the answer.
 </details>
 
 <details>
-<summary>15. “S3 replication silently failed for 2 days. Who caught it and why?”?</summary>
+<summary>15. S3 replication silently failed for 2 days. Who caught it and why?”?</summary>
 
 → 5. “You had HA. Still had 9 minutes of outage. Walk me through what your team missed.”
 

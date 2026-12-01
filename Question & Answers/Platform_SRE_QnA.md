@@ -34,14 +34,14 @@ Answers are hidden by default - click a question to reveal the answer.
 </details>
 
 <details>
-<summary>3. → No postmortem? You probably weren’t in the war room.?</summary>
+<summary>3. No postmortem? You probably weren’t in the war room.?</summary>
 
 → If you’re reading this thinking, “I should know this…”, that’s your signal.
 
 </details>
 
 <details>
-<summary>4. • How do you prevent repeated incidents in a platform team?</summary>
+<summary>4. How do you prevent repeated incidents in a platform team?</summary>
 
 → ⸻
 
@@ -79,7 +79,7 @@ Answers are hidden by default - click a question to reveal the answer.
 ## Advanced Level
 
 <details>
-<summary>1. • How do you reduce MTTR in production systems?</summary>
+<summary>1. How do you reduce MTTR in production systems?</summary>
 
 → Reduce MTTR with clear ownership, actionable alerts, runbooks, safe rollback, and frequent incident practice. Example: an alert links directly to the dashboard and the service rollback command.
 

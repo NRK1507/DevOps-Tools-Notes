@@ -353,7 +353,7 @@ Answers are hidden by default - click a question to reveal the answer.
 </details>
 
 <details>
-<summary>41. “Everything’s 200 OK, but user sign-ups dropped 80%. What’s your RCA plan?”?</summary>
+<summary>41. Everything’s 200 OK, but user sign-ups dropped 80%. What’s your RCA plan?”?</summary>
 
 → Check the funnel by step, client and region; compare sign-up starts, validation errors, identity provider responses, and database writes. Trace a failing request and inspect recent changes. Example: a broken email verification callback can leave the API returning 200 while completions fall.
 
@@ -523,21 +523,21 @@ Answers are hidden by default - click a question to reveal the answer.
 </details>
 
 <details>
-<summary>65. • A server CPU suddenly goes to 100%. How will you investigate?</summary>
+<summary>65. A server CPU suddenly goes to 100%. How will you investigate?</summary>
 
 → Use top or ps to find the process, then check its logs and resource use before stopping it. Example: ps aux --sort=-%mem | head lists processes using the most memory.
 
 </details>
 
 <details>
-<summary>66. • How do you check which process is consuming memory?</summary>
+<summary>66. How do you check which process is consuming memory?</summary>
 
 → Use top or htop for a live view, or ps sorted by memory or CPU to find the process. Check its logs and trend before restarting it. Example: ps aux --sort=-%mem | head lists the largest memory users.
 
 </details>
 
 <details>
-<summary>67. • Difference between soft link and hard link?</summary>
+<summary>67. Difference between soft link and hard link?</summary>
 
 → Networking Basics
 
@@ -546,7 +546,7 @@ Answers are hidden by default - click a question to reveal the answer.
 
 
 <details>
-<summary>68. • How do you debug a failing pod?</summary>
+<summary>68. How do you debug a failing pod?</summary>
 
 → Infrastructure as Code
 
@@ -555,7 +555,7 @@ Answers are hidden by default - click a question to reveal the answer.
 
 
 <details>
-<summary>69. • What metrics should you monitor for a web application?</summary>
+<summary>69. What metrics should you monitor for a web application?</summary>
 
 → Combine metrics, logs, and traces so you can see system health and follow a request across services. Example: an alert shows elevated latency, and a trace identifies the slow database call.
 
@@ -597,7 +597,7 @@ Answers are hidden by default - click a question to reveal the answer.
 </details>
 
 <details>
-<summary>75. → And what’s the first thing you check when a service isn’t reachable by name?</summary>
+<summary>75. And what’s the first thing you check when a service isn’t reachable by name?</summary>
 
 → 2. Please walk me through the controller manager’s role during a Deployment. → Not just kubectl rollout status, I want the reconciliation logic.
 
@@ -611,28 +611,28 @@ Answers are hidden by default - click a question to reveal the answer.
 </details>
 
 <details>
-<summary>77. → What’s your 3-step triage?</summary>
+<summary>77. What’s your 3-step triage?</summary>
 
 → First assess user impact and scope; second check recent changes and the key service indicators; third mitigate safely and verify recovery. Example: roll back the latest release if error rate rose immediately after it.
 
 </details>
 
 <details>
-<summary>78. • Traffic increases 10x during peak hours. Which components become bottlenecks?</summary>
+<summary>78. Traffic increases 10x during peak hours. Which components become bottlenecks?</summary>
 
 → Check the load balancer, app concurrency, database connections, caches, queues, and downstream rate limits. Identify the first saturated component with load tests. Example: a fixed-size DB pool may bottleneck before app CPU.
 
 </details>
 
 <details>
-<summary>79. • Your cluster nodes are healthy but users get 502 errors. Where do you investigate?</summary>
+<summary>79. Your cluster nodes are healthy but users get 502 errors. Where do you investigate?</summary>
 
 → Kubernetes controllers compare actual state with the declared spec and create or replace resources to match it. Inspect status, events, and logs to troubleshoot. Example: a Deployment creates a replacement pod when one fails.
 
 </details>
 
 <details>
-<summary>80. • How do you design systems that fail gracefully?</summary>
+<summary>80. How do you design systems that fail gracefully?</summary>
 
 → Use timeouts, bounded retries with backoff, circuit breakers, and degraded responses so one dependency does not take down the whole service. Example: show cached product data when recommendations are unavailable.
 
@@ -924,7 +924,7 @@ Answers are hidden by default - click a question to reveal the answer.
 </details>
 
 <details>
-<summary>8. • How do you prevent broken code from reaching production?</summary>
+<summary>8. How do you prevent broken code from reaching production?</summary>
 
 → Require pull-request review, automated tests, linting and policy checks, then use protected environments and approvals for production. Example: reject a Terraform plan that exposes a public database.
 

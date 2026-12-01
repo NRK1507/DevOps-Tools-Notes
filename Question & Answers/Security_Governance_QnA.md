@@ -90,7 +90,7 @@ Answers are hidden by default - click a question to reveal the answer.
 </details>
 
 <details>
-<summary>11. → PSP? AppArmor? OPA? Or… just crossing fingers?</summary>
+<summary>11. PSP? AppArmor? OPA? Or… just crossing fingers?</summary>
 
 → Use Pod Security Admission for baseline pod controls, AppArmor or seccomp to restrict system calls, and OPA Gatekeeper or Kyverno for custom policy. PodSecurityPolicy is removed from current Kubernetes versions. Example: reject pods that request privileged mode.
 

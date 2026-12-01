@@ -203,7 +203,7 @@ stages:
 </details>
 
 <details>
-<summary>2. • How do you detect memory leaks in production?</summary>
+<summary>2. How do you detect memory leaks in production?</summary>
 
 → Use managed identity, private networking, Azure Policy, and centralized monitoring, then test failover and access controls. Example: an AKS workload uses workload identity to read one Key Vault secret.
 
