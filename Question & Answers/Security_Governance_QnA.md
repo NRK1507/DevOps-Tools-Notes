@@ -41,16 +41,16 @@ Answers are hidden by default - click a question to reveal the answer.
 </details>
 
 <details>
-<summary>4. ✅ What’s your method to optimize pipeline runtime while maintaining code quality and security scans?</summary>
+<summary>4. What’s your method to optimize pipeline runtime while maintaining code quality and security scans?</summary>
 
 → Measure stage durations first, then cache dependencies, parallelize independent tests, and avoid rebuilding the same artifact. Keep required security checks. Example: run unit and lint jobs in parallel and reuse the built image.
 
 </details>
 
 <details>
-<summary>5. ✅ How do you ensure compliance checks (like CIS benchmarks) are part of CI/CD gates?</summary>
+<summary>5. How do you ensure compliance checks (like CIS benchmarks) are part of CI/CD gates?</summary>
 
-→ ✅ Explain how you handle multi-cloud deployments using GitHub Actions workflows.
+→ Explain how you handle multi-cloud deployments using GitHub Actions workflows.
 
 </details>
 
@@ -83,7 +83,7 @@ Answers are hidden by default - click a question to reveal the answer.
 </details>
 
 <details>
-<summary>10. 6. Where and how do you store secrets securely?</summary>
+<summary>10. Where and how do you store secrets securely?</summary>
 
 → Store secrets in a managed vault, grant access to a workload identity with least privilege, and rotate and audit access. Scan code and images before release. Example: a pipeline retrieves a Key Vault secret at run time and masks it in logs.
 
@@ -97,14 +97,14 @@ Answers are hidden by default - click a question to reveal the answer.
 </details>
 
 <details>
-<summary>12. 15. Are Security Groups stateful or stateless? Explain.?</summary>
+<summary>12. Are Security Groups stateful or stateless? Explain.?</summary>
 
 → Security groups are stateful rules attached to interfaces; NACLs are stateless rules applied at subnet boundaries. Use security groups for workload access and NACLs for broad subnet guardrails. Example: allow HTTPS to the ALB security group.
 
 </details>
 
 <details>
-<summary>13. 12. When do you pick Argo CD (GitOps) over a push-based pipeline, and how do you manage secrets in Git?</summary>
+<summary>13. When do you pick Argo CD (GitOps) over a push-based pipeline, and how do you manage secrets in Git?</summary>
 
 → Define the pipeline as code, protect secrets, validate changes before deployment, and use approvals and health checks for production. Example: run tests and image scanning on each pull request.
 

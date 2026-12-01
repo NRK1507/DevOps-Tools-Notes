@@ -96,10 +96,10 @@ Hands-on exercises are available:
 
 By completing this repo, you will be able to:
 
-✅ Debug production issues  
-✅ Manage Linux servers confidently  
-✅ Work with CI/CD pipelines  
-✅ Handle real DevOps incidents  
+Debug production issues  
+Manage Linux servers confidently  
+Work with CI/CD pipelines  
+Handle real DevOps incidents  
 
 ---
 

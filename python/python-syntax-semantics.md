@@ -24,7 +24,7 @@ This guide explains **Syntax and Semantics** in a simple, beginner-friendly way 
 Think of syntax like **grammar in English**.  
 If grammar is wrong, the sentence makes no sense.
 
-### ✅ Correct Syntax
+### Correct Syntax
 
 ```python
 print("Hello World")
@@ -54,7 +54,7 @@ b = 0
 print(a / b)
 ```
 
-✔ Syntax is correct  
+Syntax is correct  
 ❌ Logic is wrong → runtime error
 
 ----------------------------------------------
@@ -197,7 +197,7 @@ print(age)
 
 ---
 
-## ✅ Summary
+## Summary
 
 | Concept | Meaning |
 |------|-------|

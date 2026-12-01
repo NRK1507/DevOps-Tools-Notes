@@ -94,77 +94,77 @@ Answers are hidden by default - click a question to reveal the answer.
 </details>
 
 <details>
-<summary>4. ✅ How do you control idle resource costs in multi-subscription environments?</summary>
+<summary>4. How do you control idle resource costs in multi-subscription environments?</summary>
 
 → 🚀 Kubernetes &amp; Containers
 
 </details>
 
 <details>
-<summary>5. 5. How can you make a complex layout responsive without using media queries (e.g., using Flexbox or Grid techniques)?</summary>
+<summary>5. How can you make a complex layout responsive without using media queries (e.g., using Flexbox or Grid techniques)?</summary>
 
 → Use CSS Grid with minmax and auto-fit, or Flexbox with wrapping, so items adapt to available width. Example: grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)) creates responsive cards without a media query.
 
 </details>
 
 <details>
-<summary>6. 7. What is the difference between call, apply, and bind? Give examples of each.?</summary>
+<summary>6. What is the difference between call, apply, and bind? Give examples of each.?</summary>
 
 → call invokes a function now with separate arguments; apply invokes it with an argument array; bind returns a new function with this fixed. Example: fn.call(user, 1, 2) and fn.apply(user, [1, 2]) both invoke fn immediately.
 
 </details>
 
 <details>
-<summary>7. 8. How would you debounce and throttle a function manually without libraries?</summary>
+<summary>7. How would you debounce and throttle a function manually without libraries?</summary>
 
 → Debounce waits until calls stop for a chosen delay; throttle allows at most one call in each interval. Example: debounce search input by 300 ms, but throttle scroll handling to once every 100 ms.
 
 </details>
 
 <details>
-<summary>8. 9. What is a WeakMap and when would you prefer it over a normal Map?</summary>
+<summary>8. What is a WeakMap and when would you prefer it over a normal Map?</summary>
 
 → A WeakMap stores values keyed by objects without keeping those objects alive, so entries can be garbage-collected. It is not enumerable. Example: use it to attach private metadata to DOM nodes without preventing their cleanup.
 
 </details>
 
 <details>
-<summary>9. 11. Difference between controlled and uncontrolled components. Which one is better for large forms and why?</summary>
+<summary>9. Difference between controlled and uncontrolled components. Which one is better for large forms and why?</summary>
 
 → A controlled input gets its value from component state; an uncontrolled input keeps its value in the DOM and is read through a ref. Controlled fields make validation predictable; uncontrolled fields can reduce rerenders in very large forms.
 
 </details>
 
 <details>
-<summary>10. 12. Explain custom hooks — when would you create one? Provide an example for data fetching with error handling.?</summary>
+<summary>10. Explain custom hooks — when would you create one? Provide an example for data fetching with error handling.?</summary>
 
 → Create a custom hook when multiple components need the same stateful behavior. A data-fetching hook should expose data, loading, and error state and handle cleanup. Example: useUsers() returns {data, loading, error}.
 
 </details>
 
 <details>
-<summary>11. 1. Tell me about a situation where you had to deal with conflicting priorities or multiple deadlines. How did you manage your tasks?</summary>
+<summary>11. Tell me about a situation where you had to deal with conflicting priorities or multiple deadlines. How did you manage your tasks?</summary>
 
 → Use a short STAR example: state the competing deadlines, explain how you ranked work by customer and production impact, communicate trade-offs, and report the result. Example: handle an outage first, agree a revised delivery date with stakeholders, then complete the release safely.
 
 </details>
 
 <details>
-<summary>12. 2. Describe a time when you disagreed with your team or manager about a technical approach. How did you resolve it?</summary>
+<summary>12. Describe a time when you disagreed with your team or manager about a technical approach. How did you resolve it?</summary>
 
 → Describe the disagreement, compare options with evidence, and explain how you reached a decision with the team. Example: propose a small load test to compare two approaches, then document the chosen design and risks.
 
 </details>
 
 <details>
-<summary>13. 4. Have you ever mentored or onboarded a new developer? What approach did you take to help them ramp up?</summary>
+<summary>13. Have you ever mentored or onboarded a new developer? What approach did you take to help them ramp up?</summary>
 
 → Measure developer friction and delivery outcomes, then provide self-service tools with secure defaults and clear ownership. Example: a template provisions a service repo and a tested deployment pipeline.
 
 </details>
 
 <details>
-<summary>14. 5. In your opinion, what defines a good front-end engineer beyond just writing code?</summary>
+<summary>14. In your opinion, what defines a good front-end engineer beyond just writing code?</summary>
 
 → Here’s how I’d structure my learning roadmap 👇
 
@@ -353,7 +353,7 @@ Answers are hidden by default - click a question to reveal the answer.
 </details>
 
 <details>
-<summary>41. 2. “Everything’s 200 OK, but user sign-ups dropped 80%. What’s your RCA plan?”?</summary>
+<summary>41. “Everything’s 200 OK, but user sign-ups dropped 80%. What’s your RCA plan?”?</summary>
 
 → Check the funnel by step, client and region; compare sign-up starts, validation errors, identity provider responses, and database writes. Trace a failing request and inspect recent changes. Example: a broken email verification callback can leave the API returning 200 while completions fall.
 
@@ -481,35 +481,35 @@ Answers are hidden by default - click a question to reveal the answer.
 
 
 <details>
-<summary>59. 3. What is the difference between a NAT Instance and a NAT Gateway?</summary>
+<summary>59. What is the difference between a NAT Instance and a NAT Gateway?</summary>
 
 → Use IAM roles instead of stored keys, private subnets for workloads, security groups with narrow rules, and monitoring for health and cost. Example: EC2 accesses S3 through its instance role and an S3 endpoint.
 
 </details>
 
 <details>
-<summary>60. 5. What are the different Routing Policies available in Route 53?</summary>
+<summary>60. What are the different Routing Policies available in Route 53?</summary>
 
 → 6. Explain the request flow from a Load Balancer to an EC2 web server.
 
 </details>
 
 <details>
-<summary>61. 1. Can you introduce yourself?</summary>
+<summary>61. Can you introduce yourself?</summary>
 
 → Give a short, truthful summary of your role, years and focus, key tools, and one measurable outcome. Example: explain how you automated releases and reduced deployment time; adapt the details to your real experience.
 
 </details>
 
 <details>
-<summary>62. 8. How does a Rolling Update work?</summary>
+<summary>62. How does a Rolling Update work?</summary>
 
 → Set a rolling strategy with readiness probes, maxUnavailable, and maxSurge; watch rollout status and keep the previous ReplicaSet for rollback. Example: kubectl rollout undo deployment/web restores the prior revision.
 
 </details>
 
 <details>
-<summary>63. 7. Why are you looking to move on from your current organization?</summary>
+<summary>63. Why are you looking to move on from your current organization?</summary>
 
 → Here are 10 DevOps questions that interviewers often ask to test real experience:
 
@@ -569,28 +569,28 @@ Answers are hidden by default - click a question to reveal the answer.
 </details>
 
 <details>
-<summary>71. 5. What is the difference between count and for_each? When should each be used?</summary>
+<summary>71. What is the difference between count and for_each? When should each be used?</summary>
 
 → count is simple for a fixed number of similar resources; for_each uses stable keys and is safer when items are added or removed. Example: for_each = { api = "t3.small", worker = "t3.medium" } keeps addresses tied to names.
 
 </details>
 
 <details>
-<summary>72. 8. When do you use modules vs workspaces?</summary>
+<summary>72. When do you use modules vs workspaces?</summary>
 
 → Use modules to reuse resource definitions; use workspaces to keep separate state instances for the same configuration. For strongly isolated production environments, separate root configs and state can be clearer. Example: a VPC module is reused by dev and prod.
 
 </details>
 
 <details>
-<summary>73. 19. What are remote-exec and local-exec provisioners?</summary>
+<summary>73. What are remote-exec and local-exec provisioners?</summary>
 
 → local-exec runs on the machine running Terraform; remote-exec runs a command on the provisioned host over a connection. Prefer cloud-init or configuration management for repeatable setup. Example: local-exec can call a local script after creation.
 
 </details>
 
 <details>
-<summary>74. 20. What is a null_resource and when would you use it?</summary>
+<summary>74. What is a null_resource and when would you use it?</summary>
 
 → 🚨 I’ve interviewed 100+ DevOps engineers. Most of them say, “I’ve done Kubernetes in production.” But when the real questions start, they freeze.
 
@@ -604,7 +604,7 @@ Answers are hidden by default - click a question to reveal the answer.
 </details>
 
 <details>
-<summary>76. 3. What happens if a node with local storage gets autoscaled down?</summary>
+<summary>76. What happens if a node with local storage gets autoscaled down?</summary>
 
 → → Hint: this is where most real prod data loss stories begin.
 
@@ -639,56 +639,56 @@ Answers are hidden by default - click a question to reveal the answer.
 </details>
 
 <details>
-<summary>81. 15. If your team is seeing a spike in cloud costs, how would you go about figuring out why — and cutting cost without hurting performance?</summary>
+<summary>81. If your team is seeing a spike in cloud costs, how would you go about figuring out why — and cutting cost without hurting performance?</summary>
 
 → Break spend down by service, region, account, and tags, then compare with usage and recent changes. Remove idle capacity and right-size carefully. Example: schedule dev instances to stop outside work hours.
 
 </details>
 
 <details>
-<summary>82. 2. What is EBS (Elastic Block Store) and its use cases?</summary>
+<summary>82. What is EBS (Elastic Block Store) and its use cases?</summary>
 
 → EBS is block storage attached to EC2, suitable for boot volumes and databases that need persistent disks. Example: attach a gp volume to a database instance and snapshot it for recovery.
 
 </details>
 
 <details>
-<summary>83. 3. What is a Snapshot and how is it different from a backup?</summary>
+<summary>83. What is a Snapshot and how is it different from a backup?</summary>
 
 → A snapshot is a point-in-time copy of a volume or dataset; a backup strategy also defines retention, consistency, and recovery testing. Example: schedule encrypted EBS snapshots and test restoring one.
 
 </details>
 
 <details>
-<summary>84. 4. What is an AMI (Amazon Machine Image)?</summary>
+<summary>84. What is an AMI (Amazon Machine Image)?</summary>
 
 → An AMI is a reusable EC2 machine image containing operating-system and configuration data used to launch instances. Example: bake a patched application AMI and use it in an Auto Scaling launch template.
 
 </details>
 
 <details>
-<summary>85. 12. What is an Internet Gateway (IGW) and NAT Gateway?</summary>
+<summary>85. What is an Internet Gateway (IGW) and NAT Gateway?</summary>
 
 → Use IAM roles instead of stored keys, private subnets for workloads, security groups with narrow rules, and monitoring for health and cost. Example: EC2 accesses S3 through its instance role and an S3 endpoint.
 
 </details>
 
 <details>
-<summary>86. 16. How do you make an application Highly Available?</summary>
+<summary>86. How do you make an application Highly Available?</summary>
 
 → Run redundant instances across availability zones, put them behind health-checked load balancing, and remove single points of failure in the data tier. Example: keep app nodes in two zones and use a multi-AZ database.
 
 </details>
 
 <details>
-<summary>87. 8. What are some common issues you have faced while working with DevOps tools?</summary>
+<summary>87. What are some common issues you have faced while working with DevOps tools?</summary>
 
 → 9. Explain Prometheus architecture and its components
 
 </details>
 
 <details>
-<summary>88. 10. If an application becomes unresponsive, how would you troubleshoot?</summary>
+<summary>88. If an application becomes unresponsive, how would you troubleshoot?</summary>
 
 → Confirm impact, check dashboards and recent changes, inspect logs and dependency health, then mitigate with a rollback or traffic shift. Verify the user path and communicate status. Example: restore the last healthy release before deeper debugging.
 
@@ -697,35 +697,35 @@ Answers are hidden by default - click a question to reveal the answer.
 
 
 <details>
-<summary>89. 3. So currently the hostels may application in the CSC distance. Okay. I want to make my application highly available. So how will we make it?</summary>
+<summary>89. So currently the hostels may application in the CSC distance. Okay. I want to make my application highly available. So how will we make it?</summary>
 
 → 4. from my application, my application was hosted in one of the private subnet of AWS. so the application is hosted in EC2 instance and EC2 instance is in the private subnet of the VPC. so from this, I want to access one URL. You can say Google.com. We want to access URL, but I am not able to connect it.
 
 </details>
 
 <details>
-<summary>90. 5. You fix the net gateway and you make another necessary routes in routing table, so those two get fixed. And in SDP, what changes you will do?</summary>
+<summary>90. You fix the net gateway and you make another necessary routes in routing table, so those two get fixed. And in SDP, what changes you will do?</summary>
 
 → 6. Explain architecture of Kubernetes
 
 </details>
 
 <details>
-<summary>91. 8. What do you mean demon shit?</summary>
+<summary>91. What do you mean demon shit?</summary>
 
 → This is likely a transcription of DaemonSet. A DaemonSet runs a copy of a pod on each eligible node. It is commonly used for node-level agents. Example: run one log collector on every Kubernetes worker node.
 
 </details>
 
 <details>
-<summary>92. 15. what do you mean by probe?</summary>
+<summary>92. what do you mean by probe?</summary>
 
 → A probe checks container health: readiness controls whether it receives traffic, liveness restarts a stuck container, and startup allows a slow app time to initialize. Example: a /ready endpoint returns success only after dependencies are ready.
 
 </details>
 
 <details>
-<summary>93. 16. what do you mean by taints and tolerations?</summary>
+<summary>93. what do you mean by taints and tolerations?</summary>
 
 → 17. in GitHub, you want to develop one new feature. So you have one feature branch from the main main branch, and you are properly committing the changes for your requirement. your colleagues who are working with you, they have some main changes in that branch. now you have a temporary branch and feature branch it contains many commits. now we want to complete your development and now you want to push the code to main branch. At that time, you want to push only the changes what you have performed. 18. I got to take some files which are greater than 15 GB, one file from the Linux server. could you provide a command.
 
@@ -739,21 +739,21 @@ Answers are hidden by default - click a question to reveal the answer.
 </details>
 
 <details>
-<summary>95. 3. Your service is not accessible externally - where do you start troubleshooting?</summary>
+<summary>95. Your service is not accessible externally - where do you start troubleshooting?</summary>
 
 → 4. Explain how you’d handle a failed rollout during a deployment.
 
 </details>
 
 <details>
-<summary>96. 9. What’s your strategy for backup and restore in a cluster?</summary>
+<summary>96. What’s your strategy for backup and restore in a cluster?</summary>
 
 → Kubernetes controllers compare actual state with the declared spec and create or replace resources to match it. Inspect status, events, and logs to troubleshoot. Example: a Deployment creates a replacement pod when one fails.
 
 </details>
 
 <details>
-<summary>97. 10. How do you implement auto-scaling when traffic fluctuates heavily?</summary>
+<summary>97. How do you implement auto-scaling when traffic fluctuates heavily?</summary>
 
 → These are the 𝐬𝐚𝐦𝐞 𝐬𝐜𝐞𝐧𝐚𝐫𝐢𝐨𝐬 that help engineers move from writing manifests to 𝐝𝐞𝐬𝐢𝐠𝐧𝐢𝐧𝐠 𝐫𝐞𝐬𝐢𝐥𝐢𝐞𝐧𝐭 𝐜𝐥𝐮𝐬𝐭𝐞𝐫𝐬 - and that’s where the big offers come in.
 
@@ -851,21 +851,21 @@ Answers are hidden by default - click a question to reveal the answer.
 </details>
 
 <details>
-<summary>111. 9. How do you secure privileged access across subscriptions using RBAC, PIM and Conditional Access?</summary>
+<summary>111. How do you secure privileged access across subscriptions using RBAC, PIM and Conditional Access?</summary>
 
 → Use RBAC for least privilege, PIM for time-limited just-in-time role activation, and Conditional Access for identity and device requirements. Audit activation. Example: an operator activates Contributor for one hour with MFA.
 
 </details>
 
 <details>
-<summary>112. 22. How do you establish secure database connectivity?</summary>
+<summary>112. How do you establish secure database connectivity?</summary>
 
 → Keep the database private, allow inbound access only from the application security group, require TLS, and use managed identity or a secret manager for credentials. Example: permit app-subnet TCP 5432 to PostgreSQL.
 
 </details>
 
 <details>
-<summary>113. 25. Do you have any questions for us?</summary>
+<summary>113. Do you have any questions for us?</summary>
 
 → Ask about the team goals, on-call expectations, platform roadmap, and how success is measured. Example: ?What reliability or delivery problem would you like this role to improve first??
 
@@ -875,7 +875,7 @@ Answers are hidden by default - click a question to reveal the answer.
 ## Advanced Level
 
 <details>
-<summary>1. 3. How do you handle pressure situations — like production bugs or urgent client requirements?</summary>
+<summary>1. How do you handle pressure situations — like production bugs or urgent client requirements?</summary>
 
 → Give a specific example: state the impact, explain how you set priorities and communicated, describe the mitigation, and share the outcome. Example: during an outage, stabilize service first and defer lower-risk work with stakeholder agreement.
 
@@ -931,14 +931,14 @@ Answers are hidden by default - click a question to reveal the answer.
 </details>
 
 <details>
-<summary>9. 16. You changed the backend from local to S3. How do you migrate the existing state to the new backend?</summary>
+<summary>9. You changed the backend from local to S3. How do you migrate the existing state to the new backend?</summary>
 
 → Use IAM roles instead of stored keys, private subnets for workloads, security groups with narrow rules, and monitoring for health and cost. Example: EC2 accesses S3 through its instance role and an S3 endpoint.
 
 </details>
 
 <details>
-<summary>10. 17. Explain a 3-Tier Architecture. How would you set it up for a banking application?</summary>
+<summary>10. Explain a 3-Tier Architecture. How would you set it up for a banking application?</summary>
 
 → Separate presentation, application, and data tiers into controlled network zones. Put a load balancer in front of web nodes, keep app and database tiers private, and encrypt and audit data. Example: the web tier can call the API tier, but only the API tier can reach the database.
 
@@ -952,7 +952,7 @@ Answers are hidden by default - click a question to reveal the answer.
 </details>
 
 <details>
-<summary>12. 5. How would you optimize resource requests and limits in a production cluster?</summary>
+<summary>12. How would you optimize resource requests and limits in a production cluster?</summary>
 
 → Kubernetes controllers compare actual state with the declared spec and create or replace resources to match it. Inspect status, events, and logs to troubleshoot. Example: a Deployment creates a replacement pod when one fails.
 
@@ -987,7 +987,7 @@ Answers are hidden by default - click a question to reveal the answer.
 </details>
 
 <details>
-<summary>17. 19. If a bug appears in production, how do you resolve it?</summary>
+<summary>17. If a bug appears in production, how do you resolve it?</summary>
 
 → ☁️ 𝗔𝗪𝗦
 

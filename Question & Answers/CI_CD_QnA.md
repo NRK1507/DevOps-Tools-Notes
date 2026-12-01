@@ -40,7 +40,7 @@ Answers are hidden by default - click a question to reveal the answer.
 <details>
 <summary>3. How would you monitor pipeline success rate and MTTR (Mean Time to Recovery) trends?</summary>
 
-→ ✅ Tech Round
+→ Tech Round
 
 </details>
 

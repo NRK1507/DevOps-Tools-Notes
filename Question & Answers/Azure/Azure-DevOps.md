@@ -375,7 +375,7 @@ trigger:
 ## Intermediate Level
 
 <details>
-<summary>1. 6. A regulated client needs compliance and data residency. How do you design governance with Azure Policy, Defender for Cloud and Key Vault?</summary>
+<summary>1. A regulated client needs compliance and data residency. How do you design governance with Azure Policy, Defender for Cloud and Key Vault?</summary>
 
 → 7. Design disaster recovery for a critical application with a 15-minute RPO and a 1-hour RTO.
 

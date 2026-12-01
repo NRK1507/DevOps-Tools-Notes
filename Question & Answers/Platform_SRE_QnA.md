@@ -20,14 +20,14 @@ Answers are hidden by default - click a question to reveal the answer.
 ## Intermediate Level
 
 <details>
-<summary>1. 1. How would you build a postmortem process that improves velocity without creating fear?</summary>
+<summary>1. How would you build a postmortem process that improves velocity without creating fear?</summary>
 
 → 2. You’re asked to roll out service-level chaos testing across payments infra.
 
 </details>
 
 <details>
-<summary>2. 3. What does “reliability” mean when the cost of one incident equals $5M in transactions?</summary>
+<summary>2. What does “reliability” mean when the cost of one incident equals $5M in transactions?</summary>
 
 → 💡 TL;DR If you’ve never: 1. Correlated latency with API gateway retries under partial failover 2. Debugged sidecar-induced Redis disconnects 3. Run zero-downtime rollouts with long-lived TCP streams
 

@@ -144,14 +144,14 @@ stages:
 ## Intermediate Level
 
 <details>
-<summary>1. ✅ How would you design an auto-healing Azure infrastructure for web apps under variable traffic?</summary>
+<summary>1. How would you design an auto-healing Azure infrastructure for web apps under variable traffic?</summary>
 
 → Use managed identity, private networking, Azure Policy, and centralized monitoring, then test failover and access controls. Example: an AKS workload uses workload identity to read one Key Vault secret.
 
 </details>
 
 <details>
-<summary>2. ✅ How do you set up Private Endpoints and Service Endpoints in Azure to secure traffic between services?</summary>
+<summary>2. How do you set up Private Endpoints and Service Endpoints in Azure to secure traffic between services?</summary>
 
 → A Private Endpoint gives a service a private IP in your VNet; a Service Endpoint keeps the service public but restricts access to selected subnets. Use private endpoints when private IP connectivity is required. Example: connect a VM privately to Key Vault.
 
@@ -172,21 +172,21 @@ stages:
 </details>
 
 <details>
-<summary>5. 2. How would you design an Azure landing zone for an enterprise with 20 subscriptions?</summary>
+<summary>5. How would you design an Azure landing zone for an enterprise with 20 subscriptions?</summary>
 
 → Create management groups and subscriptions by environment or function, then apply shared identity, networking, policy, logging, and security controls centrally. Example: connect workload subscriptions to a hub network and require tags with Azure Policy.
 
 </details>
 
 <details>
-<summary>6. 3. How do you design hybrid connectivity and identity for a client using ExpressRoute or VPN with an on-premises Active Directory?</summary>
+<summary>6. How do you design hybrid connectivity and identity for a client using ExpressRoute or VPN with an on-premises Active Directory?</summary>
 
 → Use managed identity, private networking, Azure Policy, and centralized monitoring, then test failover and access controls. Example: an AKS workload uses workload identity to read one Key Vault secret.
 
 </details>
 
 <details>
-<summary>7. 4. A client's Azure bill grew 40% in a quarter. How do you run a cost review without hurting performance?</summary>
+<summary>7. A client's Azure bill grew 40% in a quarter. How do you run a cost review without hurting performance?</summary>
 
 → Use Cost Management to find cost changes, then inspect utilization and owner tags. Right-size, schedule non-production shutdowns, and remove unused resources while monitoring performance. Example: stop dev VMs overnight.
 
@@ -196,7 +196,7 @@ stages:
 ## Advanced Level
 
 <details>
-<summary>1. ✅ What’s your approach to implementing cross-region failover in Azure without manual intervention?</summary>
+<summary>1. What’s your approach to implementing cross-region failover in Azure without manual intervention?</summary>
 
 → Replicate data to a paired region, define health-based traffic failover, and test recovery against the required RPO and RTO. Example: Azure Front Door can route users to a healthy secondary region when the primary origin fails.
 
@@ -210,14 +210,14 @@ stages:
 </details>
 
 <details>
-<summary>3. 1. A client wants to migrate 300 on-premises servers to Azure in six months. How do you run the assessment, and how do you choose between rehost, refactor and rebuild?</summary>
+<summary>3. A client wants to migrate 300 on-premises servers to Azure in six months. How do you run the assessment, and how do you choose between rehost, refactor and rebuild?</summary>
 
 → Use managed identity, private networking, Azure Policy, and centralized monitoring, then test failover and access controls. Example: an AKS workload uses workload identity to read one Key Vault secret.
 
 </details>
 
 <details>
-<summary>4. 5. How do you apply the Azure Well-Architected Framework to review a production workload, and which pillars do you prioritize?</summary>
+<summary>4. How do you apply the Azure Well-Architected Framework to review a production workload, and which pillars do you prioritize?</summary>
 
 → Use managed identity, private networking, Azure Policy, and centralized monitoring, then test failover and access controls. Example: an AKS workload uses workload identity to read one Key Vault secret.
 

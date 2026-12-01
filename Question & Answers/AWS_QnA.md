@@ -61,7 +61,7 @@ Answers are hidden by default - click a question to reveal the answer.
 ## Intermediate Level
 
 <details>
-<summary>1. ✅ How do you manage key rotation across Azure Key Vault and AWS Secrets Manager?</summary>
+<summary>1. How do you manage key rotation across Azure Key Vault and AWS Secrets Manager?</summary>
 
 → Use IAM roles instead of stored keys, private subnets for workloads, security groups with narrow rules, and monitoring for health and cost. Example: EC2 accesses S3 through its instance role and an S3 endpoint.
 
@@ -159,7 +159,7 @@ Answers are hidden by default - click a question to reveal the answer.
 </details>
 
 <details>
-<summary>15. 4. “S3 replication silently failed for 2 days. Who caught it and why?”?</summary>
+<summary>15. “S3 replication silently failed for 2 days. Who caught it and why?”?</summary>
 
 → 5. “You had HA. Still had 9 minutes of outage. Walk me through what your team missed.”
 
@@ -173,35 +173,35 @@ Answers are hidden by default - click a question to reveal the answer.
 </details>
 
 <details>
-<summary>17. 1. You’ve got an app running in one AWS account that needs to access an S3 bucket in another account. How would you set that up securely?</summary>
+<summary>17. You’ve got an app running in one AWS account that needs to access an S3 bucket in another account. How would you set that up securely?</summary>
 
 → Create a role in the bucket account that trusts the application account, grant that role only the needed S3 actions, and let the EC2 instance assume it through its instance profile. Add a bucket policy for the role. Example: allow s3:GetObject on one bucket prefix.
 
 </details>
 
 <details>
-<summary>18. 4. You have an EC2 in a private subnet and can’t use a NAT Gateway. How else can it reach the internet for updates or downloads?</summary>
+<summary>18. You have an EC2 in a private subnet and can’t use a NAT Gateway. How else can it reach the internet for updates or downloads?</summary>
 
 → Use VPC endpoints for supported AWS services such as S3, Systems Manager, and package mirrors. For arbitrary internet sites, use a NAT Gateway or controlled proxy; endpoints do not provide general internet access. Example: an S3 gateway endpoint avoids NAT for S3 downloads.
 
 </details>
 
 <details>
-<summary>19. 16. Say you want to serve users in different countries using AWS. How would you route traffic based on user location?</summary>
+<summary>19. Say you want to serve users in different countries using AWS. How would you route traffic based on user location?</summary>
 
 → Use IAM roles instead of stored keys, private subnets for workloads, security groups with narrow rules, and monitoring for health and cost. Example: EC2 accesses S3 through its instance role and an S3 endpoint.
 
 </details>
 
 <details>
-<summary>20. 5. What are different EC2 instance types and when to use them?</summary>
+<summary>20. What are different EC2 instance types and when to use them?</summary>
 
 → 6. Explain different S3 storage classes.
 
 </details>
 
 <details>
-<summary>21. 7. How do you write an S3 bucket lifecycle policy?</summary>
+<summary>21. How do you write an S3 bucket lifecycle policy?</summary>
 
 → For lifecycle, define age or version rules to transition or expire objects. For cross-region replication, enable versioning in both buckets, configure IAM permissions, and add a replication rule. Example: move logs to a colder tier after 90 days.
 
@@ -210,21 +210,21 @@ Answers are hidden by default - click a question to reveal the answer.
 
 
 <details>
-<summary>22. 9. What is a VPC (Virtual Private Cloud)?</summary>
+<summary>22. What is a VPC (Virtual Private Cloud)?</summary>
 
 → A VPC is an isolated address space; subnets divide it across availability zones and route tables control paths. Keep application and database tiers private and allow only required traffic. Example: public ALB subnets forward to private app subnets.
 
 </details>
 
 <details>
-<summary>23. 18. Can we attach an S3 bucket to an EC2 instance directly?</summary>
+<summary>23. Can we attach an S3 bucket to an EC2 instance directly?</summary>
 
 → Use IAM roles instead of stored keys, private subnets for workloads, security groups with narrow rules, and monitoring for health and cost. Example: EC2 accesses S3 through its instance role and an S3 endpoint.
 
 </details>
 
 <details>
-<summary>24. 2. I'm making an application instance, okay? I want to create my application inside delivery, and then what do I do? in aws?</summary>
+<summary>24. I'm making an application instance, okay? I want to create my application inside delivery, and then what do I do? in aws?</summary>
 
 → Use IAM roles instead of stored keys, private subnets for workloads, security groups with narrow rules, and monitoring for health and cost. Example: EC2 accesses S3 through its instance role and an S3 endpoint.
 
@@ -310,35 +310,35 @@ Answers are hidden by default - click a question to reveal the answer.
 </details>
 
 <details>
-<summary>36. 2. How do you avoid static IAM keys in CI/CD pipelines and EKS using OIDC and IRSA?</summary>
+<summary>36. How do you avoid static IAM keys in CI/CD pipelines and EKS using OIDC and IRSA?</summary>
 
 → Use a role in the target account with a trust policy for the source identity, and grant only required actions. Prefer short-lived role sessions or OIDC over long-lived keys. Example: an EC2 instance role assumes a read-only role in the data account.
 
 </details>
 
 <details>
-<summary>37. 9. Someone made a manual change in the AWS console and caused state drift—how do you detect and fix it safely?</summary>
+<summary>37. Someone made a manual change in the AWS console and caused state drift—how do you detect and fix it safely?</summary>
 
 → Use IAM roles instead of stored keys, private subnets for workloads, security groups with narrow rules, and monitoring for health and cost. Example: EC2 accesses S3 through its instance role and an S3 endpoint.
 
 </details>
 
 <details>
-<summary>38. 20. How do you manage connectivity between databases, EC2, EKS and ECS?</summary>
+<summary>38. How do you manage connectivity between databases, EC2, EKS and ECS?</summary>
 
 → Check instance and system status checks, security groups, routes, network ACLs, and OS firewall. Use Systems Manager Session Manager when the agent, IAM role, and network path are configured. Example: start a session without opening inbound SSH.
 
 </details>
 
 <details>
-<summary>39. 23. How do you authenticate to EKS and securely manage secrets?</summary>
+<summary>39. How do you authenticate to EKS and securely manage secrets?</summary>
 
 → Use IAM roles instead of stored keys, private subnets for workloads, security groups with narrow rules, and monitoring for health and cost. Example: EC2 accesses S3 through its instance role and an S3 endpoint.
 
 </details>
 
 <details>
-<summary>40. 24. How do you create AWS Lambda functions and deploy artifacts?</summary>
+<summary>40. How do you create AWS Lambda functions and deploy artifacts?</summary>
 
 → Package the handler and dependencies, assign a least-privilege execution role, configure triggers and environment, then deploy a version and alias. Example: an S3 object-created event invokes a function to process the file.
 
@@ -348,7 +348,7 @@ Answers are hidden by default - click a question to reveal the answer.
 ## Advanced Level
 
 <details>
-<summary>1. ✅ What’s your strategy to migrate workloads from AKS to EKS without downtime?</summary>
+<summary>1. What’s your strategy to migrate workloads from AKS to EKS without downtime?</summary>
 
 → Use IAM roles instead of stored keys, private subnets for workloads, security groups with narrow rules, and monitoring for health and cost. Example: EC2 accesses S3 through its instance role and an S3 endpoint.
 
@@ -369,35 +369,35 @@ Answers are hidden by default - click a question to reveal the answer.
 </details>
 
 <details>
-<summary>4. 2. There is an EC2 instance in a public subnet; how will you migrate it to a private subnet?</summary>
+<summary>4. There is an EC2 instance in a public subnet; how will you migrate it to a private subnet?</summary>
 
 → A VPC is an isolated address space; subnets divide it across availability zones and route tables control paths. Keep application and database tiers private and allow only required traffic. Example: public ALB subnets forward to private app subnets.
 
 </details>
 
 <details>
-<summary>5. 2. How would you build a highly available and scalable architecture on AWS?</summary>
+<summary>5. How would you build a highly available and scalable architecture on AWS?</summary>
 
 → Use IAM roles instead of stored keys, private subnets for workloads, security groups with narrow rules, and monitoring for health and cost. Example: EC2 accesses S3 through its instance role and an S3 endpoint.
 
 </details>
 
 <details>
-<summary>6. 7. How can you migrate a web server hosted on an EC2 instance to another AWS region?</summary>
+<summary>6. How can you migrate a web server hosted on an EC2 instance to another AWS region?</summary>
 
 → Use IAM roles instead of stored keys, private subnets for workloads, security groups with narrow rules, and monitoring for health and cost. Example: EC2 accesses S3 through its instance role and an S3 endpoint.
 
 </details>
 
 <details>
-<summary>7. 1. How do you implement cross-account access in Amazon Web Services using IAM roles?</summary>
+<summary>7. How do you implement cross-account access in Amazon Web Services using IAM roles?</summary>
 
 → Use a role in the target account with a trust policy for the source identity, and grant only required actions. Prefer short-lived role sessions or OIDC over long-lived keys. Example: an EC2 instance role assumes a read-only role in the data account.
 
 </details>
 
 <details>
-<summary>8. 4. When designing a VPC architecture, should a Load Balancer be placed in a public subnet or private subnet? Why?</summary>
+<summary>8. When designing a VPC architecture, should a Load Balancer be placed in a public subnet or private subnet? Why?</summary>
 
 → An ALB routes HTTP/HTTPS using host and path rules; an NLB handles TCP/UDP with high throughput and static IPs. Choose based on protocol and routing needs. Example: use ALB for /api paths and NLB for a TCP service.
 
@@ -411,21 +411,21 @@ Answers are hidden by default - click a question to reveal the answer.
 </details>
 
 <details>
-<summary>10. 1. How do you design a multi-AZ AWS VPC with isolated subnets and cross-account connectivity?</summary>
+<summary>10. How do you design a multi-AZ AWS VPC with isolated subnets and cross-account connectivity?</summary>
 
 → Use a role in the target account with a trust policy for the source identity, and grant only required actions. Prefer short-lived role sessions or OIDC over long-lived keys. Example: an EC2 instance role assumes a read-only role in the data account.
 
 </details>
 
 <details>
-<summary>11. 3. What have you done in production to reduce AWS costs without hurting reliability or latency?</summary>
+<summary>11. What have you done in production to reduce AWS costs without hurting reliability or latency?</summary>
 
 → 4. Walk through your exact debugging steps when a pod hits CrashLoopBackOff or ImagePullBackOff.
 
 </details>
 
 <details>
-<summary>12. 6. How do you handle zero-downtime EKS cluster and worker node upgrades?</summary>
+<summary>12. How do you handle zero-downtime EKS cluster and worker node upgrades?</summary>
 
 → 7. Trace a request from DNS through ALB/Ingress, Kubernetes Service, and CNI to the target pod.
 
