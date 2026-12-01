@@ -47,7 +47,7 @@ Questions are segregated by level. Answers are hidden by default — click the q
 </details>
 
 <details>
-<summary>5. Explain some of the commands in Docker.</summary>
+<summary>5. Explain some of the commands in Docker.?</summary>
 
 → Pull an image from the Docker Hub.
 
@@ -181,7 +181,7 @@ $ docker logs &lt;container_name_or_id&gt;
 </details>
 
 <details>
-<summary>12. Write a Dockerfile (for Tomcat).</summary>
+<summary>12. Write a Dockerfile (for Tomcat).?</summary>
 
 <pre>
 FROM ubuntu
@@ -199,7 +199,7 @@ CMD ["catalina.sh", "run"]
 </details>
 
 <details>
-<summary>13. Dockerfile to run a Hello World Java program.</summary>
+<summary>13. Dockerfile to run a Hello World Java program.?</summary>
 
 <pre>
 FROM java:8
@@ -303,3 +303,209 @@ CMD ["/myapp"]
 ---
 
 *Maintained for interview preparation. Answers are hidden by default — click any question to reveal.*
+
+
+## Basic Level
+
+<details>
+<summary>1. What are layers in a Docker image, and why do they matter?</summary>
+
+→ Explain multi-stage builds and why they’re used.
+
+</details>
+
+<details>
+<summary>2. Difference between Docker image and container?</summary>
+
+→ Use a small pinned base image, avoid secrets in build layers, run as non-root, and scan the result. Example: copy only built app files into the runtime stage instead of shipping compilers.
+
+</details>
+
+<details>
+<summary>3. What is multi-stage build in Docker?</summary>
+
+→ Build in one stage with compilers and dependencies, then copy only the final binary or assets into a small runtime image. This reduces image size and attack surface. Example: compile a Go binary in golang:builder and copy it into distroless.
+
+</details>
+
+
+## Intermediate Level
+
+<details>
+<summary>1. 🔹 How would you upgrade a PostgreSQL database running inside a Docker container?</summary>
+
+→ I back up the old DB, run a new container with the upgraded PostgreSQL version, restore the data, test it, and then switch over — ensuring minimal downtime.
+
+</details>
+
+<details>
+<summary>2. What happens when you run docker run?</summary>
+
+→ Use a small pinned base image, avoid secrets in build layers, run as non-root, and scan the result. Example: copy only built app files into the runtime stage instead of shipping compilers.
+
+</details>
+
+<details>
+<summary>3. How does a container differ from a VM under the hood?</summary>
+
+→ Use a small pinned base image, avoid secrets in build layers, run as non-root, and scan the result. Example: copy only built app files into the runtime stage instead of shipping compilers.
+
+</details>
+
+<details>
+<summary>4. How do you optimise Dockerfile caching?</summary>
+
+→ Use a small pinned base image, avoid secrets in build layers, run as non-root, and scan the result. Example: copy only built app files into the runtime stage instead of shipping compilers.
+
+</details>
+
+<details>
+<summary>5. 3️⃣ What is Docker? Explain its workflow?</summary>
+
+→ Use a small pinned base image, avoid secrets in build layers, run as non-root, and scan the result. Example: copy only built app files into the runtime stage instead of shipping compilers.
+
+</details>
+
+<details>
+<summary>6. 2. You rolled out a new sidecar container for caching, and suddenly, Redis connection resets appear intermittently. What’s your hypothesis, and how do you prove or disprove it?</summary>
+
+→ 3. One of your CI runners keeps deleting the /tmp directory during builds, breaking workflows. Walk through your isolation, tracing, and mitigation steps.
+
+</details>
+
+<details>
+<summary>7. How would you manage Docker workloads across multiple clouds?</summary>
+
+→ Use a small pinned base image, avoid secrets in build layers, run as non-root, and scan the result. Example: copy only built app files into the runtime stage instead of shipping compilers.
+
+</details>
+
+<details>
+<summary>8. How do you manage multi-container dependencies using Docker Compose?</summary>
+
+→ Use a small pinned base image, avoid secrets in build layers, run as non-root, and scan the result. Example: copy only built app files into the runtime stage instead of shipping compilers.
+
+</details>
+
+<details>
+<summary>9. 3) Which tools have you used to secure Docker images, and how do you ensure container image security in your CI/CD pipeline?</summary>
+
+→ Use a small pinned base image, avoid secrets in build layers, run as non-root, and scan the result. Example: copy only built app files into the runtime stage instead of shipping compilers.
+
+</details>
+
+<details>
+<summary>10. 11) If kubelet stops running, will the containers that were already running continue to run? Why or why not?</summary>
+
+→ Kubernetes controllers compare actual state with the declared spec and create or replace resources to match it. Inspect status, events, and logs to troubleshoot. Example: a Deployment creates a replacement pod when one fails.
+
+</details>
+
+<details>
+<summary>11. 1️⃣3️⃣ How do namespaces and cgroups work inside Docker?</summary>
+
+→ Use a small pinned base image, avoid secrets in build layers, run as non-root, and scan the result. Example: copy only built app files into the runtime stage instead of shipping compilers.
+
+</details>
+
+<details>
+<summary>12. • What are Docker layers?</summary>
+
+→ Use a small pinned base image, avoid secrets in build layers, run as non-root, and scan the result. Example: copy only built app files into the runtime stage instead of shipping compilers.
+
+</details>
+
+<details>
+<summary>13. • How do you reduce Docker image size?</summary>
+
+→ 6️⃣ Kubernetes This is where most interviews go deeper.
+
+</details>
+
+<details>
+<summary>14. 2. Can you write a Dockerfile for a Node.js app using multi-stage builds — just something you’d actually use in a real project?</summary>
+
+→ Build in one stage with compilers and dependencies, then copy only the final binary or assets into a small runtime image. This reduces image size and attack surface. Example: compile a Go binary in golang:builder and copy it into distroless.
+
+</details>
+
+<details>
+<summary>15. 5. A container has crashed or exited suddenly — how would you go about figuring out what went wrong?</summary>
+
+→ Use a small pinned base image, avoid secrets in build layers, run as non-root, and scan the result. Example: copy only built app files into the runtime stage instead of shipping compilers.
+
+</details>
+
+<details>
+<summary>16. 9. In a Dockerfile, what’s the practical difference between using COPY and ADD? When would you prefer one over the other?</summary>
+
+→ COPY copies local build-context files into the image. ADD also supports URL downloads and automatic tar extraction, so use COPY for clarity unless those extra behaviors are needed. Example: COPY app.jar /app/app.jar.
+
+</details>
+
+<details>
+<summary>17. 11. Imagine you have a PHP app in a Docker container that needs MySQL credentials — how would you pass those securely?</summary>
+
+→ Use a small pinned base image, avoid secrets in build layers, run as non-root, and scan the result. Example: copy only built app files into the runtime stage instead of shipping compilers.
+
+</details>
+
+<details>
+<summary>18. 7. what do you mean by sidecar containers?</summary>
+
+→ Use a small pinned base image, avoid secrets in build layers, run as non-root, and scan the result. Example: copy only built app files into the runtime stage instead of shipping compilers.
+
+</details>
+
+<details>
+<summary>19. 8. How do you choose between AKS, App Service, Container Apps and Functions for a modernisation project?</summary>
+
+→ Use a small pinned base image, avoid secrets in build layers, run as non-root, and scan the result. Example: copy only built app files into the runtime stage instead of shipping compilers.
+
+</details>
+
+<details>
+<summary>20. 16. How do you pass environment variables during Docker image builds?</summary>
+
+→ Use a small pinned base image, avoid secrets in build layers, run as non-root, and scan the result. Example: copy only built app files into the runtime stage instead of shipping compilers.
+
+</details>
+
+<details>
+<summary>21. 17. Which container registry do you use to store Docker images?</summary>
+
+→ 🔀 𝗚𝗶𝘁 &amp; 𝗚𝗶𝘁𝗛𝘂𝗯
+
+</details>
+
+<details>
+<summary>22. 21. Which command do you use to access a running ECS container?</summary>
+
+→ Use a small pinned base image, avoid secrets in build layers, run as non-root, and scan the result. Example: copy only built app files into the runtime stage instead of shipping compilers.
+
+</details>
+
+
+## Advanced Level
+
+<details>
+<summary>1. ✅ How would you detect and stop a container escape attempt in a production environment?</summary>
+
+→ ✅ Explain how you would integrate policy enforcement using OPA or Kyverno across clusters.
+
+</details>
+
+<details>
+<summary>2. How do you monitor container performance in production?</summary>
+
+→ Wrote a multi-stage Dockerfile during screen sharing.
+
+</details>
+
+<details>
+<summary>3. 2️⃣4️⃣ A new Docker image causes production failures. How would you troubleshoot, restore service, and prevent recurrence?</summary>
+
+→ First, I would check container logs and events to identify the issue. If the new image is causing the failure, I would roll back to the previous stable image version to restore service. Then I would investigate the root cause, improve image testing, and add security and vulnerability scans before future deployments. Commands: kubectl logs &lt;pod-name&gt; kubectl describe pod &lt;pod-name&gt; kubectl set image deployment/my-app my-app=myacr.azurecr.io/my-app:v1
+
+</details>
+

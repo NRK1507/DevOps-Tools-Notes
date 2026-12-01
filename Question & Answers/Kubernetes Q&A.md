@@ -299,46 +299,10 @@ kubectl create secret generic my-secret \
 
 </details>
 
-<details>
-<summary>15. How will you implement Secrets in Kubernetes?</summary>
 
-→ **Step 1**: Create the secret.
-<pre>
-kubectl create secret generic my-secret \
-  --from-literal=username=my-user \
-  --from-literal=password=my-password
-</pre>
-
-→ **Step 2**: Reference it in the pod/deployment YAML as environment variables.
-<pre>
-env:
-- name: USERNAME
-  valueFrom:
-    secretKeyRef:
-      name: my-secret
-      key: username
-- name: PASSWORD
-  valueFrom:
-    secretKeyRef:
-      name: my-secret
-      key: password
-</pre>
-
-→ For Azure Key Vault:
-<pre>
-helm repo add secrets-store-csi-driver https://kubernetes-sigs.github.io/secrets-store-csi-driver/charts
-helm install csi-secrets-store secrets-store-csi-driver/secrets-store-csi-driver
-
-helm repo add csi-secrets-store-provider-azure https://azure.github.io/secrets-store-csi-driver-provider-azure/charts
-helm install csi-secrets-store-provider-azure csi-secrets-store-provider-azure/csi-secrets-store-provider-azure
-</pre>
-
-→ Then create a `SecretProviderClass` resource, and reference it from the pod.
-
-</details>
 
 <details>
-<summary>16. What are the methods of implementing secrets, and where do we use which one?</summary>
+<summary>15. What are the methods of implementing secrets, and where do we use which one?</summary>
 
 → **Native Kubernetes Secret**: Simple key-value secrets for non-critical config. Base64 encoded, not encrypted at rest by default — enable encryption at rest.
 
@@ -349,7 +313,7 @@ helm install csi-secrets-store-provider-azure csi-secrets-store-provider-azure/c
 </details>
 
 <details>
-<summary>17. Does the container restart when applying/updating a Secret object? If not, how is the new password applied to the database?</summary>
+<summary>16. Does the container restart when applying/updating a Secret object? If not, how is the new password applied to the database?</summary>
 
 → No — updating a Secret does not restart pods automatically.
 
@@ -366,7 +330,7 @@ kubectl rollout restart deployment/&lt;deployment-name&gt;
 </details>
 
 <details>
-<summary>18. How should you connect an app pod with a database pod?</summary>
+<summary>17. How should you connect an app pod with a database pod?</summary>
 
 → Create a Service in front of the database pod.
 
@@ -381,7 +345,7 @@ kubectl rollout restart deployment/&lt;deployment-name&gt;
 </details>
 
 <details>
-<summary>19. How do you configure a default ImagePullSecret for any deployment?</summary>
+<summary>18. How do you configure a default ImagePullSecret for any deployment?</summary>
 
 → Attach the pull secret to the ServiceAccount used by the pods.
 <pre>
@@ -403,7 +367,7 @@ kubectl patch serviceaccount default \
 </details>
 
 <details>
-<summary>20. If you have a pod that is using a ConfigMap which you updated, and you want the container to be updated with those changes, what should you do?</summary>
+<summary>19. If you have a pod that is using a ConfigMap which you updated, and you want the container to be updated with those changes, what should you do?</summary>
 
 → ConfigMaps mounted as volumes are eventually updated in the container, but the application must re-read the file.
 
@@ -419,7 +383,7 @@ kubectl rollout restart deployment/&lt;deployment-name&gt;
 </details>
 
 <details>
-<summary>21. What is the difference between node affinity and pod affinity?</summary>
+<summary>20. What is the difference between node affinity and pod affinity?</summary>
 
 → **Node affinity**: Constrains which nodes a pod can be scheduled on, based on node labels. Two types:
   - `requiredDuringSchedulingIgnoredDuringExecution` — hard rule, pod will not schedule if no node matches.
@@ -430,7 +394,7 @@ kubectl rollout restart deployment/&lt;deployment-name&gt;
 </details>
 
 <details>
-<summary>22. Affinity and Anti-affinity?</summary>
+<summary>21. Affinity and Anti-affinity?</summary>
 
 → Used for scheduling of pods.
 
@@ -447,7 +411,7 @@ kubectl rollout restart deployment/&lt;deployment-name&gt;
 </details>
 
 <details>
-<summary>23. What is a Network Policy in Kubernetes?</summary>
+<summary>22. What is a Network Policy in Kubernetes?</summary>
 
 → A Network Policy is a specification defining how groups of pods are allowed to communicate with each other and with other network endpoints.
 
@@ -468,7 +432,7 @@ kubectl rollout restart deployment/&lt;deployment-name&gt;
 </details>
 
 <details>
-<summary>24. What are taints and tolerations?</summary>
+<summary>23. What are taints and tolerations?</summary>
 
 → **Taint**: Applied to a node to repel pods that don't tolerate it.
 <pre>
@@ -489,7 +453,7 @@ tolerations:
 </details>
 
 <details>
-<summary>25. What are init containers?</summary>
+<summary>24. What are init containers?</summary>
 
 → Init containers are specialised containers that run before the main application containers in a pod.
 
@@ -515,7 +479,7 @@ spec:
 </details>
 
 <details>
-<summary>26. If I have multiple containers inside a pod and want to wait for a specific container to start before starting another, how do I do that?</summary>
+<summary>25. If I have multiple containers inside a pod and want to wait for a specific container to start before starting another, how do I do that?</summary>
 
 → Use an **init container**: init containers always complete before the main containers start.
 
@@ -526,7 +490,7 @@ spec:
 </details>
 
 <details>
-<summary>27. What is a sidecar container? Can you run multiple containers in a single pod?</summary>
+<summary>26. What is a sidecar container? Can you run multiple containers in a single pod?</summary>
 
 → Yes, a pod can run multiple containers. They share the same network namespace (same IP and port space) and can share volumes.
 
@@ -537,7 +501,7 @@ spec:
 </details>
 
 <details>
-<summary>28. What is a PodDisruptionBudget (PDB) and its use?</summary>
+<summary>27. What is a PodDisruptionBudget (PDB) and its use?</summary>
 
 → A PDB is a policy ensuring a certain number or percentage of replicas of a pod are always running, even during voluntary disruptions.
 
@@ -560,7 +524,7 @@ spec:
 </details>
 
 <details>
-<summary>29. What kinds of errors can be seen in Kubernetes pods?</summary>
+<summary>28. What kinds of errors can be seen in Kubernetes pods?</summary>
 
 → **Container Errors**
   - `CrashLoopBackOff`: Container repeatedly crashes after starting.
@@ -598,7 +562,7 @@ spec:
 </details>
 
 <details>
-<summary>30. How do you test a manifest without actually executing it?</summary>
+<summary>29. How do you test a manifest without actually executing it?</summary>
 
 → Use `kubectl apply --dry-run=client`. It validates the manifest and simulates the apply without creating resources.
 
@@ -611,7 +575,7 @@ kubectl apply --dry-run=client -f job.yaml
 </details>
 
 <details>
-<summary>31. How do you initiate a rollback for an application?</summary>
+<summary>30. How do you initiate a rollback for an application?</summary>
 
 → **Step 1**: Check the revision history.
 <pre>
@@ -632,7 +596,7 @@ kubectl rollout status deployment/&lt;deployment-name&gt;
 </details>
 
 <details>
-<summary>32. How do you package Kubernetes applications?</summary>
+<summary>31. How do you package Kubernetes applications?</summary>
 
 → **Helm** is the most popular choice — charts package manifests into reusable, parameterised bundles.
 
@@ -641,7 +605,7 @@ kubectl rollout status deployment/&lt;deployment-name&gt;
 </details>
 
 <details>
-<summary>33. How do you implement a readiness probe in a deployment manifest?</summary>
+<summary>32. How do you implement a readiness probe in a deployment manifest?</summary>
 
 → Add a `readinessProbe` to the container spec.
 
@@ -661,7 +625,7 @@ readinessProbe:
 </details>
 
 <details>
-<summary>34. What are the different load balancers in AKS?</summary>
+<summary>33. What are the different load balancers in AKS?</summary>
 
 → **Azure Load Balancer (L4)**: Used by default for `type: LoadBalancer` services — TCP/UDP.
 
@@ -903,19 +867,9 @@ spec:
 <details>
 <summary>10. How would you implement a blue-green deployment in Kubernetes?</summary>
 
-→ Blue-green runs two identical environments (blue and green) and switches traffic between them.
 
-→ **Step 1**: Create two identical deployments with different labels (e.g., `version: blue` and `version: green`).
 
-→ **Step 2**: Point the Service selector at the blue deployment's labels.
-
-→ **Step 3**: Deploy the new version to green.
-
-→ **Step 4**: Test green via a separate test Service or direct pod access.
-
-→ **Step 5**: Update the main Service selector to green to switch traffic.
-
-→ **Step 6**: Keep blue around for instant rollback, then scale it down once confidence is high.
+? Blue-green deployment runs the new version in a separate environment. Validate it, then switch traffic; if health checks fail, route traffic back. It gives fast rollback but needs capacity for both versions and compatible data changes.
 
 </details>
 
@@ -1328,3 +1282,544 @@ spec:
 </details>
 
 ---
+
+
+## Basic Level
+
+<details>
+<summary>1. What is Ingress and how it works?</summary>
+
+→ Terraform
+
+</details>
+
+<details>
+<summary>2. What is the current version of K8s you are using in your project?</summary>
+
+→ Give the actual version used by your project; do not guess. Check the client and server versions with kubectl version, or the managed cluster control-plane and node-pool versions in the cloud console. Example: kubectl version -o yaml.
+
+</details>
+
+<details>
+<summary>3. What is the current Kubernetes version you are working with?</summary>
+
+→ Kubernetes controllers compare actual state with the declared spec and create or replace resources to match it. Inspect status, events, and logs to troubleshoot. Example: a Deployment creates a replacement pod when one fails.
+
+</details>
+
+
+## Intermediate Level
+
+<details>
+<summary>1. 🔹 In Kubernetes, what is CrashLoopBackOff? How would you troubleshoot it?</summary>
+
+→ CrashLoopBackOff means the container keeps crashing repeatedly. I usually check logs and kubectl describe first, then fix issues like bad configs, failed health checks, missing secrets, or resource limits. Check pod logs (most important) &lt;kubectl logs mypod -n mynamespace&gt; Describe the pod for deeper clues &lt;kubectl describe pod mypod&gt; Useful for: Image pull errors Failed liveness/readiness probe
+
+</details>
+
+<details>
+<summary>2. ✅ How do you implement pod disruption budgets (PDB) for critical workloads?</summary>
+
+→ Kubernetes controllers compare actual state with the declared spec and create or replace resources to match it. Inspect status, events, and logs to troubleshoot. Example: a Deployment creates a replacement pod when one fails.
+
+</details>
+
+<details>
+<summary>3. ✅ How would you troubleshoot a scenario where pods are in CrashLoopBackOff due to ConfigMap changes?</summary>
+
+→ ✅ Explain how you can enforce network isolation policies between namespaces in AKS.
+
+</details>
+
+<details>
+<summary>4. How does Kubernetes manage desired state?</summary>
+
+→ Explain Pods, Deployments, and ReplicaSets.
+
+</details>
+
+
+
+<details>
+<summary>5. How do you check which Pods are consuming high memory or CPU?</summary>
+
+→ Kubernetes controllers compare actual state with the declared spec and create or replace resources to match it. Inspect status, events, and logs to troubleshoot. Example: a Deployment creates a replacement pod when one fails.
+
+</details>
+
+<details>
+<summary>6. How do you handle failed daemonset pods?</summary>
+
+→ Kubernetes controllers compare actual state with the declared spec and create or replace resources to match it. Inspect status, events, and logs to troubleshoot. Example: a Deployment creates a replacement pod when one fails.
+
+</details>
+
+<details>
+<summary>7. How do you perform health checks for Pods and Nodes in live environments?</summary>
+
+→ Helm — Practical Questions
+
+</details>
+
+<details>
+<summary>8. How do you set up custom metrics for Kubernetes pods?</summary>
+
+→ Kubernetes controllers compare actual state with the declared spec and create or replace resources to match it. Inspect status, events, and logs to troubleshoot. Example: a Deployment creates a replacement pod when one fails.
+
+</details>
+
+<details>
+<summary>9. 2️⃣1️⃣ How do containerization technologies like Docker and Kubernetes simplify application deployment and management?</summary>
+
+→ Kubernetes controllers compare actual state with the declared spec and create or replace resources to match it. Inspect status, events, and logs to troubleshoot. Example: a Deployment creates a replacement pod when one fails.
+
+</details>
+
+<details>
+<summary>10. 2️⃣2️⃣ Have you upgraded any Kubernetes clusters?</summary>
+
+→ Check supported version skew and add-on compatibility, back up critical data, upgrade control plane then node pools in supported steps, and drain nodes gradually with disruption budgets. Example: upgrade a staging cluster first and verify workloads before production.
+
+</details>
+
+<details>
+<summary>11. 2️⃣3️⃣ How do you deploy an application in a Kubernetes cluster?</summary>
+
+→ Kubernetes controllers compare actual state with the declared spec and create or replace resources to match it. Inspect status, events, and logs to troubleshoot. Example: a Deployment creates a replacement pod when one fails.
+
+</details>
+
+<details>
+<summary>12. 2️⃣5️⃣ In Kubernetes, do you only update Docker images, or also replicas, storage levels, and CPU allocation?</summary>
+
+→ 1️⃣ Self-introduction 2️⃣ Explain your project flow (end-to-end)
+
+</details>
+
+<details>
+<summary>13. 1️⃣8️⃣ If a pod or container fails, which commands do you use?</summary>
+
+→ Kubernetes controllers compare actual state with the declared spec and create or replace resources to match it. Inspect status, events, and logs to troubleshoot. Example: a Deployment creates a replacement pod when one fails.
+
+</details>
+
+
+
+<details>
+<summary>14. No logs, no crashloops - just hangs. How would you debug this, step by step?</summary>
+
+→ 5. Describe your zero-downtime strategy for rolling out config changes to Nginx ingress across 500+ services, when 20% of traffic is long-lived HTTP connections.
+
+</details>
+
+<details>
+<summary>15. A pod is stuck in CrashLoopBackOff. Logs show failure during initialization — how do you troubleshoot?</summary>
+
+→ Check kubectl describe pod, current and previous logs, events, probes, exit code, and memory limits. Fix the cause, then watch rollout status. Example: use kubectl logs pod-name --previous to see why the last container exited.
+
+</details>
+
+<details>
+<summary>16. During high traffic, your app shows intermittent 502 errors through Ingress — how do you debug?</summary>
+
+→ An Ingress controller watches Ingress rules and configures a proxy to route host or path traffic to Services. Verify controller health, IngressClass, DNS, TLS, Service endpoints, and cloud load balancer. Example: /api routes to the api Service.
+
+</details>
+
+<details>
+<summary>17. 4) Can you explain the difference between a DaemonSet and a Deployment in Kubernetes, and when you would use each?</summary>
+
+→ Kubernetes controllers compare actual state with the declared spec and create or replace resources to match it. Inspect status, events, and logs to troubleshoot. Example: a Deployment creates a replacement pod when one fails.
+
+</details>
+
+<details>
+<summary>18. 5) What is a Service Mesh, and how does it differ from an Ingress controller in Kubernetes?</summary>
+
+→ An Ingress controller watches Ingress rules and configures a proxy to route host or path traffic to Services. Verify controller health, IngressClass, DNS, TLS, Service endpoints, and cloud load balancer. Example: /api routes to the api Service.
+
+</details>
+
+<details>
+<summary>19. 6) How would you troubleshoot a service discovery failure in a Kubernetes cluster?</summary>
+
+→ Check the Service selector and endpoints, then test DNS from the client pod and inspect CoreDNS logs. Confirm NetworkPolicy and port settings. Example: nslookup api.default.svc.cluster.local should return the Service IP.
+
+</details>
+
+<details>
+<summary>20. 10) What happens if the kubelet process stops running on a Kubernetes node?</summary>
+
+→ Kubernetes controllers compare actual state with the declared spec and create or replace resources to match it. Inspect status, events, and logs to troubleshoot. Example: a Deployment creates a replacement pod when one fails.
+
+</details>
+
+
+
+
+
+<details>
+<summary>21. 🔟 What happens when etcd fails in Kubernetes?</summary>
+
+→ Kubernetes controllers compare actual state with the declared spec and create or replace resources to match it. Inspect status, events, and logs to troubleshoot. Example: a Deployment creates a replacement pod when one fails.
+
+</details>
+
+
+
+<details>
+<summary>22. 3. What is Ingress in Kubernetes, and why do we need it?</summary>
+
+→ An Ingress controller watches Ingress rules and configures a proxy to route host or path traffic to Services. Verify controller health, IngressClass, DNS, TLS, Service endpoints, and cloud load balancer. Example: /api routes to the api Service.
+
+</details>
+
+<details>
+<summary>23. 4. Why should we use Kubernetes? What specific challenges does it solve?</summary>
+
+→ Kubernetes controllers compare actual state with the declared spec and create or replace resources to match it. Inspect status, events, and logs to troubleshoot. Example: a Deployment creates a replacement pod when one fails.
+
+</details>
+
+<details>
+<summary>24. 5. Explain the detailed flow: How does a user request travel from a browser to a Kubernetes cluster?</summary>
+
+→ Kubernetes controllers compare actual state with the declared spec and create or replace resources to match it. Inspect status, events, and logs to troubleshoot. Example: a Deployment creates a replacement pod when one fails.
+
+</details>
+
+<details>
+<summary>25. 6. What happens internally when you run kubectl apply -f deployment.yaml?</summary>
+
+→ Round 2: Architecture, Security &amp; CI/CD
+
+</details>
+
+<details>
+<summary>26. 1. What is the difference between an API Gateway and Kubernetes Ingress?</summary>
+
+→ An Ingress controller watches Ingress rules and configures a proxy to route host or path traffic to Services. Verify controller health, IngressClass, DNS, TLS, Service endpoints, and cloud load balancer. Example: /api routes to the api Service.
+
+</details>
+
+<details>
+<summary>27. 10. What is an Ingress Controller in Kubernetes?</summary>
+
+→ An Ingress controller watches Ingress rules and configures a proxy to route host or path traffic to Services. Verify controller health, IngressClass, DNS, TLS, Service endpoints, and cloud load balancer. Example: /api routes to the api Service.
+
+</details>
+
+
+
+<details>
+<summary>28. 4. Can you explain your hands-on experience with Kubernetes?</summary>
+
+→ Kubernetes controllers compare actual state with the declared spec and create or replace resources to match it. Inspect status, events, and logs to troubleshoot. Example: a Deployment creates a replacement pod when one fails.
+
+</details>
+
+<details>
+<summary>29. 5. What security best practices have you implemented in Kubernetes?</summary>
+
+→ Kubernetes controllers compare actual state with the declared spec and create or replace resources to match it. Inspect status, events, and logs to troubleshoot. Example: a Deployment creates a replacement pod when one fails.
+
+</details>
+
+<details>
+<summary>30. 5. How do you restrict pod-to-pod communication in Kubernetes inside a cluster?</summary>
+
+→ Use NetworkPolicy rules with pod and namespace selectors to allow only required ingress and egress. The cluster CNI must enforce them. Example: allow frontend pods to reach backend pods on TCP 8080 and deny other namespace traffic.
+
+</details>
+
+
+
+
+
+<details>
+<summary>31. • What happens when a Pod crashes?</summary>
+
+→ Check kubectl describe pod, current and previous logs, events, probes, exit code, and memory limits. Fix the cause, then watch rollout status. Example: use kubectl logs pod-name --previous to see why the last container exited.
+
+</details>
+
+<details>
+<summary>32. • Difference between Deployment and StatefulSet?</summary>
+
+→ Kubernetes controllers compare actual state with the declared spec and create or replace resources to match it. Inspect status, events, and logs to troubleshoot. Example: a Deployment creates a replacement pod when one fails.
+
+</details>
+
+
+
+<details>
+<summary>33. 5. How do you enforce runtime security in Kubernetes?</summary>
+
+→ Kubernetes controllers compare actual state with the declared spec and create or replace resources to match it. Inspect status, events, and logs to troubleshoot. Example: a Deployment creates a replacement pod when one fails.
+
+</details>
+
+<details>
+<summary>34. 6. HPA vs VPA vs Karpenter; when would you NOT use each?</summary>
+
+→ Set resource requests, install metrics-server, then create an HPA with target CPU or custom metrics. Check metrics and scaling events when it does not scale. Example: target 70% CPU and set minReplicas 2, maxReplicas 10.
+
+</details>
+
+<details>
+<summary>35. → Bonus: How do you simulate HPA behavior in staging?</summary>
+
+→ 7. Tell me about the last Kubernetes outage you debugged.
+
+</details>
+
+<details>
+<summary>36. • Your Kubernetes pods are restarting every few minutes. What’s your debugging flow?</summary>
+
+→ Check kubectl describe pod, current and previous logs, events, probes, exit code, and memory limits. Fix the cause, then watch rollout status. Example: use kubectl logs pod-name --previous to see why the last container exited.
+
+</details>
+
+<details>
+<summary>37. • HPA didn’t scale even though CPU usage is high. Why could this happen?</summary>
+
+→ Set resource requests, install metrics-server, then create an HPA with target CPU or custom metrics. Check metrics and scaling events when it does not scale. Example: target 70% CPU and set minReplicas 2, maxReplicas 10.
+
+</details>
+
+<details>
+<summary>38. 7. How would you roll out blue-green deployments in a Kubernetes cluster? What would that look like in practice?</summary>
+
+
+
+? Blue-green deployment runs the new version in a separate environment. Validate it, then switch traffic; if health checks fail, route traffic back. It gives fast rollback but needs capacity for both versions and compatible data changes.
+
+</details>
+
+<details>
+<summary>39. 13. How do you enforce rules in Kubernetes to control which pods can talk to each other?</summary>
+
+→ Use NetworkPolicy rules with pod and namespace selectors to allow only required ingress and egress. The cluster CNI must enforce them. Example: allow frontend pods to reach backend pods on TCP 8080 and deny other namespace traffic.
+
+</details>
+
+<details>
+<summary>40. 9. in the current season, I'm having some like DB credentials and URL authentication tokens. So where do we store this thing in Kubernetes?</summary>
+
+→ Store credentials in a Kubernetes Secret or external secret manager, enable encryption at rest, restrict RBAC, and mount only into workloads that need them. Example: use the Secrets Store CSI Driver with Key Vault; rotate and restart consumers as required.
+
+</details>
+
+
+
+<details>
+<summary>41. How does Kubernetes Ingress route traffic to services and pods?</summary>
+
+→ An Ingress controller watches Ingress rules and configures a proxy to route host or path traffic to Services. Verify controller health, IngressClass, DNS, TLS, Service endpoints, and cloud load balancer. Example: /api routes to the api Service.
+
+</details>
+
+<details>
+<summary>42. How does a pod get created when one replica is in a failed/pending state?</summary>
+
+→ Kubernetes controllers compare actual state with the declared spec and create or replace resources to match it. Inspect status, events, and logs to troubleshoot. Example: a Deployment creates a replacement pod when one fails.
+
+</details>
+
+<details>
+<summary>43. How do you configure Horizontal Pod Autoscaler (HPA)?</summary>
+
+→ Set resource requests, install metrics-server, then create an HPA with target CPU or custom metrics. Check metrics and scaling events when it does not scale. Example: target 70% CPU and set minReplicas 2, maxReplicas 10.
+
+</details>
+
+<details>
+<summary>44. How do you expose Kubernetes services externally?</summary>
+
+→ An Ingress controller watches Ingress rules and configures a proxy to route host or path traffic to Services. Verify controller health, IngressClass, DNS, TLS, Service endpoints, and cloud load balancer. Example: /api routes to the api Service.
+
+</details>
+
+<details>
+<summary>45. In a Kubernetes Deployment with three replicas, if one pod enters a failed or stuck state (e.g., Pending, CrashLoopBackOff), how does Kubernetes detect and handle this situation? Can you explain the end-to-end flow, including how different components (kubelet, controller manager, scheduler) interact to evict and replace the pod?”?</summary>
+
+→ Check kubectl describe pod, current and previous logs, events, probes, exit code, and memory limits. Fix the cause, then watch rollout status. Example: use kubectl logs pod-name --previous to see why the last container exited.
+
+</details>
+
+<details>
+<summary>46. How ingress is redirecting the traffic to target pods? (follow up: Since pods are ephemeral in nature how traffic is redirected to the target pods)?</summary>
+
+→ An Ingress controller watches Ingress rules and configures a proxy to route host or path traffic to Services. Verify controller health, IngressClass, DNS, TLS, Service endpoints, and cloud load balancer. Example: /api routes to the api Service.
+
+</details>
+
+<details>
+<summary>47. Which problem does ingress solve &amp; How? (In my answer I mentioned NLB so I got a follow up)?</summary>
+
+→ An Ingress controller watches Ingress rules and configures a proxy to route host or path traffic to Services. Verify controller health, IngressClass, DNS, TLS, Service endpoints, and cloud load balancer. Example: /api routes to the api Service.
+
+</details>
+
+<details>
+<summary>48. If ingress is already there why do you need NLB?</summary>
+
+→ An Ingress controller watches Ingress rules and configures a proxy to route host or path traffic to Services. Verify controller health, IngressClass, DNS, TLS, Service endpoints, and cloud load balancer. Example: /api routes to the api Service.
+
+</details>
+
+<details>
+<summary>49. A client provides a GitHub repository and wants the application deployed on an Amazon EKS cluster. What Kubernetes manifests/resources would you create to achieve this deployment?</summary>
+
+→ Now. the interview was over (Asked if I have any questions)
+
+</details>
+
+<details>
+<summary>50. During the interview he mentioned multiple managed Kubernetes vendors, so I asked him which one is dominating the market &amp; why?</summary>
+
+→ (Never skip a chance to engage more with the interviewer :)
+
+</details>
+
+
+
+
+
+<details>
+<summary>51. 7. A node went down suddenly - what happens to the pods running on it?</summary>
+
+→ Kubernetes controllers compare actual state with the declared spec and create or replace resources to match it. Inspect status, events, and logs to troubleshoot. Example: a Deployment creates a replacement pod when one fails.
+
+</details>
+
+<details>
+<summary>52. 8. How do you handle database credentials rotation in Kubernetes?</summary>
+
+→ Store credentials in a Kubernetes Secret or external secret manager, enable encryption at rest, restrict RBAC, and mount only into workloads that need them. Example: use the Secrets Store CSI Driver with Key Vault; rotate and restart consumers as required.
+
+</details>
+
+<details>
+<summary>53. 4️⃣ A pod enters CrashLoopBackOff after a deployment. How would you troubleshoot and roll back?</summary>
+
+→ First, I would check pod logs using kubectl logs and events using kubectl describe pod to identify the issue. I would check application errors, configurations, secrets, and resource limits. If the new deployment is causing the issue, I would roll back using kubectl rollout undo deployment/&lt;deployment-name&gt;.
+
+</details>
+
+
+
+
+
+<details>
+<summary>54. 9️⃣ Pods are experiencing CPU or memory pressure. How would you troubleshoot the issue?</summary>
+
+→ First, I would check CPU and memory usage using kubectl top pods. Then I would check resource requests and limits. If a pod is running out of memory, I would check for OOMKilled events. Based on the findings, I would adjust resources or scale the application using HPA. Commands: kubectl top pods kubectl top nodes kubectl describe pod &lt;pod-name&gt; kubectl get events -A
+
+</details>
+
+<details>
+<summary>55. 🔟 An application becomes unavailable after a Kubernetes deployment. What steps would you take?</summary>
+
+→ First, I would check pod status, logs, and events to identify the issue. Then I would check the service, ingress, and application health. If the new deployment is causing the issue, I would roll back to the previous stable version and investigate the root cause. Commands: kubectl get pods kubectl logs &lt;pod-name&gt; kubectl describe pod &lt;pod-name&gt; kubectl get svc
+
+</details>
+
+<details>
+<summary>56. 1️⃣1️⃣ How do you maintain high availability during Kubernetes upgrades?</summary>
+
+→ I maintain high availability by running multiple pod replicas, using PodDisruptionBudgets, and performing rolling upgrades. I also use AKS surge nodes so old nodes are replaced gradually without affecting application availability.” Key points: Multiple replicas to handle traffic. PodDisruptionBudgets to protect minimum available pods. maxSurge to add temporary nodes during upgrades. Readiness probes to ensure only healthy pods receive traffic.
+
+</details>
+
+<details>
+<summary>57. 1️⃣2️⃣ What are Kubernetes add-ons such as CoreDNS, CNI, CSI, and Metrics Server?</summary>
+
+→ Kubernetes add-ons provide additional functionality to the cluster.” CoreDNS: Handles DNS resolution between pods and services. CNI: Manages network connectivity between pods. CSI: Allows Kubernetes to connect and manage storage. Metrics Server: Collects CPU and memory usage from nodes and pods. Real-world example in AKS:
+
+</details>
+
+<details>
+<summary>58. 1️⃣8️⃣ How would you monitor an external target that is outside the Kubernetes cluster?</summary>
+
+→ I would use Prometheus with an exporter to monitor external targets. For example, I can use Blackbox Exporter to monitor an external website or API. Prometheus periodically checks the target and collects metrics like availability, response time, and HTTP status. Real-world example: Monitor an external payment API to check whether it is reachable and responding correctly. Interview tip: Blackbox Exporter is useful for monitoring external endpoints outside AKS.
+
+</details>
+
+<details>
+<summary>59. 2️⃣1️⃣ How would you automate repetitive operational tasks in Kubernetes?</summary>
+
+→ I would use Python and Bash scripts to automate repetitive Kubernetes tasks like checking pod health, restarting failed workloads, and collecting logs. I would also use Kubernetes CronJobs for scheduled tasks and Azure DevOps pipelines for automated deployments. Real-world example: A Python script checks pod health in AKS and sends an alert if any pod is failing. Interview tip: Use Python/Bash for automation, CronJobs for scheduled tasks, and CI/CD pipelines for deployments.
+
+</details>
+
+
+
+<details>
+<summary>60. How would you troubleshoot pod-to-pod communication?</summary>
+
+→ First, I check whether both pods are running and healthy. Then I verify the Kubernetes Service, DNS resolution using CoreDNS, and network connectivity between the pods. I also check Network Policies, service ports, and container logs to identify whether the issue is related to networking, DNS, or application configuration. Finally, I use Azure Monitor to check network-related issues and validate communication after fixing the problem. Commands I would use kubectl get pods -o wide kubectl get svc
+
+</details>
+
+
+
+<details>
+<summary>61. 5. What causes CPU throttling vs. OOMKilled in Kubernetes under heavy traffic?</summary>
+
+→ Trace traffic from client to Service to ready pod endpoints. Check labels, ports, DNS, routes, policies, and CNI logs. Example: kubectl get endpoints shows whether the Service has healthy backends.
+
+</details>
+
+<details>
+<summary>62. 11. How did you resolve CrashLoopBackOff and ImagePullBackOff errors?</summary>
+
+→ Check kubectl describe pod, current and previous logs, events, probes, exit code, and memory limits. Fix the cause, then watch rollout status. Example: use kubectl logs pod-name --previous to see why the last container exited.
+
+</details>
+
+<details>
+<summary>63. 12. Which command do you use to access a running Pod? How do you create Kubernetes resources?</summary>
+
+→ ⎈ 𝗛𝗲𝗹𝗺 13. Explain the Helm chart folder structure and deployment commands.
+
+</details>
+
+
+## Advanced Level
+
+<details>
+<summary>1. Your Pod is restarting frequently. How do you identify the root cause?</summary>
+
+→ Check kubectl describe pod, current and previous logs, events, probes, exit code, and memory limits. Fix the cause, then watch rollout status. Example: use kubectl logs pod-name --previous to see why the last container exited.
+
+</details>
+
+<details>
+<summary>2. 4️⃣ What is Kubernetes? Explain its architecture &amp; flow?</summary>
+
+→ Kubernetes controllers compare actual state with the declared spec and create or replace resources to match it. Inspect status, events, and logs to troubleshoot. Example: a Deployment creates a replacement pod when one fails.
+
+</details>
+
+<details>
+<summary>3. How do you enforce tenant isolation in a multi-tenant Kubernetes setup?</summary>
+
+→ Kubernetes controllers compare actual state with the declared spec and create or replace resources to match it. Inspect status, events, and logs to troubleshoot. Example: a Deployment creates a replacement pod when one fails.
+
+</details>
+
+<details>
+<summary>4. 17. You’re on-call. A production Kubernetes cluster is a mess — pods aren’t pulling images, some are getting evicted, and users are seeing errors. How do you troubleshoot this, and how would you prevent it next time?</summary>
+
+→ 🚀 My DevOps Engineer Interview Experience for LTIMindtree🚀
+
+</details>
+
+<details>
+<summary>5. 2. How do you perform zero-downtime deployments in Kubernetes?</summary>
+
+→ Kubernetes controllers compare actual state with the declared spec and create or replace resources to match it. Inspect status, events, and logs to troubleshoot. Example: a Deployment creates a replacement pod when one fails.
+
+</details>
+

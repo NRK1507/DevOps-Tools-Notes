@@ -6,17 +6,10 @@ Questions are segregated by level. Answers are hidden by default — click the q
 
 ## Basic Level
 
-<details>
-<summary>1. What is Terraform?</summary>
 
-→ Automates and manages the infrastructure, the platform & services that run on that platform.
-
-→ It's open-source and uses declarative language.
-
-</details>
 
 <details>
-<summary>2. What are the main Terraform commands?</summary>
+<summary>1. What are the main Terraform commands?</summary>
 
 → **Init**: it will initialize the working directory for other Terraform commands. (.terraform hidden file will be created)
 
@@ -37,7 +30,7 @@ Questions are segregated by level. Answers are hidden by default — click the q
 </details>
 
 <details>
-<summary>3. Terraform lockstate — how to lock/unlock them?</summary>
+<summary>2. Terraform lockstate — how to lock/unlock them?</summary>
 
 → Azure Storage blobs are automatically locked before any operation that writes state. This prevents concurrent state operations and corruption.
 
@@ -50,7 +43,7 @@ Questions are segregated by level. Answers are hidden by default — click the q
 </details>
 
 <details>
-<summary>4. What is a dynamic block in Terraform?</summary>
+<summary>3. What is a dynamic block in Terraform?</summary>
 
 → A dynamic block creates repeatable nested blocks within a resource.
 
@@ -63,7 +56,7 @@ Questions are segregated by level. Answers are hidden by default — click the q
 </details>
 
 <details>
-<summary>5. How do you create 10 Azure VMs in Terraform?</summary>
+<summary>4. How do you create 10 Azure VMs in Terraform?</summary>
 
 → Use `count = 10` and name the VMs dynamically using `${count.index}`.
 
@@ -72,7 +65,7 @@ Questions are segregated by level. Answers are hidden by default — click the q
 </details>
 
 <details>
-<summary>6. How to create an AKS cluster using Terraform?</summary>
+<summary>5. How to create an AKS cluster using Terraform?</summary>
 
 → Terraform has separate documentation for AKS cluster creation.
 
@@ -81,7 +74,7 @@ Questions are segregated by level. Answers are hidden by default — click the q
 </details>
 
 <details>
-<summary>7. How can we export data from one module to another?</summary>
+<summary>6. How can we export data from one module to another?</summary>
 
 → In Terraform, Outputs are used to define values accessible by other modules.
 
@@ -108,7 +101,7 @@ module "vnet" {
 </details>
 
 <details>
-<summary>8. How will you make an object of one module available for the other module at a high level?</summary>
+<summary>7. How will you make an object of one module available for the other module at a high level?</summary>
 
 → An output variable is defined in resource configuration.
 
@@ -123,7 +116,7 @@ module "vnet" {
 </details>
 
 <details>
-<summary>9. If I have created EC2 and VPC using Terraform and the tfstate file got deleted, can you recover it? (File is only on the local machine, not on S3 or DynamoDB)</summary>
+<summary>8. If I have created EC2 and VPC using Terraform and the tfstate file got deleted, can you recover it? (File is only on the local machine, not on S3 or DynamoDB)?</summary>
 
 → You can import the resources that are created by Terraform using the `terraform import` command, and then they will come into the state file.
 
@@ -134,7 +127,7 @@ terraform import &lt;resource_type.resource_name&gt; &lt;real_resource_id&gt;
 </details>
 
 <details>
-<summary>10. I want to put all the Terraform files in Git, from there all the infrastructure has to be managed. How do you achieve this?</summary>
+<summary>9. I want to put all the Terraform files in Git, from there all the infrastructure has to be managed. How do you achieve this?</summary>
 
 → Create a dedicated Git repository (e.g., `infrastructure`) to hold all Terraform configuration files.
 
@@ -145,11 +138,11 @@ terraform import &lt;resource_type.resource_name&gt; &lt;real_resource_id&gt;
 </details>
 
 <details>
-<summary>11. Explain how you run Terraform in the pipeline?</summary>
+<summary>10. Explain how you run Terraform in the pipeline?</summary>
 
 → Store Terraform code in a Git repository.
 
-→ Use a CI/CD tool (Azure DevOps, GitHub Actions, Jenkins) to trigger the pipeline on code changes.
+→ Use a CI/CD tool (Azure DevOps or GitHub Actions) to trigger the pipeline on code changes.
 
 → The pipeline authenticates to the cloud provider using a service principal or managed identity.
 
@@ -164,7 +157,7 @@ terraform import &lt;resource_type.resource_name&gt; &lt;real_resource_id&gt;
 </details>
 
 <details>
-<summary>12. Have you heard of HashiCorp Vault?</summary>
+<summary>11. Have you heard of HashiCorp Vault?</summary>
 
 → HashiCorp Vault is a secrets management tool used to securely store, access, and distribute secrets like passwords, API keys, and certificates.
 
@@ -175,7 +168,7 @@ terraform import &lt;resource_type.resource_name&gt; &lt;real_resource_id&gt;
 </details>
 
 <details>
-<summary>13. What kind of changes will you make to the Terraform code to use it in different regions and environments?</summary>
+<summary>12. What kind of changes will you make to the Terraform code to use it in different regions and environments?</summary>
 
 → Use variables for region, environment name, resource names, and tags so the same code can be reused.
 
@@ -191,17 +184,10 @@ terraform import &lt;resource_type.resource_name&gt; &lt;real_resource_id&gt;
 
 ## Intermediate Level
 
-<details>
-<summary>1. What is the difference between terraform import and terraform taint?</summary>
 
-→ **Terraform Taint** marks a resource as degraded or damaged, indicating it will be destroyed and recreated during the next apply operation.
-
-→ **Terraform import** is used to bring manually created resources under Terraform management.
-
-</details>
 
 <details>
-<summary>2. How to get manually created AKS instances into Terraform?</summary>
+<summary>1. How to get manually created AKS instances into Terraform?</summary>
 
 → Using the `terraform import` command we can bring manually created AKS instances into Terraform.
 
@@ -225,7 +211,7 @@ import {
 </details>
 
 <details>
-<summary>3. How do you manage secrets in Terraform without hardcoding them?</summary>
+<summary>2. How do you manage secrets in Terraform without hardcoding them?</summary>
 
 → Secrets in Terraform are managed using Azure Key Vault, fetching them dynamically at runtime instead of hardcoding them in code or state files.
 
@@ -254,7 +240,7 @@ resource "azurerm_sql_server" "example" {
 </details>
 
 <details>
-<summary>4. What's the difference between count and for_each? Give a real-world use case.</summary>
+<summary>3. What's the difference between count and for_each? Give a real-world use case.?</summary>
 
 → **`count`** is used when you want to create multiple identical resources.
 
@@ -295,7 +281,7 @@ resource "azurerm_storage_account" "example" {
 </details>
 
 <details>
-<summary>5. How do you handle drift detection in Terraform?</summary>
+<summary>4. How do you handle drift detection in Terraform?</summary>
 
 → Drift detection is done using the `terraform plan` command, which compares the real infrastructure in Azure with the state file.
 
@@ -306,7 +292,7 @@ resource "azurerm_storage_account" "example" {
 </details>
 
 <details>
-<summary>6. What is a Terraform remote backend, and why is it important?</summary>
+<summary>5. What is a Terraform remote backend, and why is it important?</summary>
 
 → A Terraform remote backend is where Terraform stores its state file remotely instead of locally.
 
@@ -327,14 +313,14 @@ terraform {
 </details>
 
 <details>
-<summary>7. Where do you store the Terraform state files?</summary>
+<summary>6. Where do you store the Terraform state files?</summary>
 
 → In an Azure Storage Account using a remote backend (azurerm).
 
 </details>
 
 <details>
-<summary>8. How do you manage multiple environments (dev, staging, prod) in Terraform?</summary>
+<summary>7. How do you manage multiple environments (dev, staging, prod) in Terraform?</summary>
 
 → It depends on the requirement. If the team is big and wants strict isolation, keep separate state files for each environment.
 
@@ -355,7 +341,7 @@ $ terraform apply -var-file='dev.tfvars' / -var-file='stag.tfvars'
 </details>
 
 <details>
-<summary>9. Difference between local-exec and remote-exec provisioners.</summary>
+<summary>8. Difference between local-exec and remote-exec provisioners.?</summary>
 
 → **`local-exec`** runs commands locally on the Terraform host (e.g., Azure DevOps agent).
 
@@ -398,7 +384,7 @@ resource "azurerm_linux_virtual_machine" "vm" {
 </details>
 
 <details>
-<summary>10. How do you safely roll back infrastructure changes after a failed deployment?</summary>
+<summary>9. How do you safely roll back infrastructure changes after a failed deployment?</summary>
 
 → I handle rollbacks by reverting to a previous Git version and re-applying it using the remote state stored in Azure Storage, ensuring consistent and safe recovery.
 
@@ -413,7 +399,7 @@ resource "azurerm_linux_virtual_machine" "vm" {
 </details>
 
 <details>
-<summary>11. Explain terraform refresh vs terraform plan.</summary>
+<summary>10. Explain terraform refresh vs terraform plan.?</summary>
 
 → `terraform refresh` updates the state file to match real infrastructure.
 
@@ -422,7 +408,7 @@ resource "azurerm_linux_virtual_machine" "vm" {
 </details>
 
 <details>
-<summary>12. How do you write reusable Terraform modules?</summary>
+<summary>11. How do you write reusable Terraform modules?</summary>
 
 → I create reusable Terraform modules by encapsulating resources with variables and outputs.
 
@@ -433,7 +419,7 @@ resource "azurerm_linux_virtual_machine" "vm" {
 </details>
 
 <details>
-<summary>13. What is a null resource in Terraform?</summary>
+<summary>12. What is a null resource in Terraform?</summary>
 
 → A null resource does not create or manage any infrastructure.
 
@@ -754,21 +740,10 @@ resource "null_resource" "example" {
 
 </details>
 
-<details>
-<summary>24. Multiple environments (dev, stage, prod) need isolation — how do you design Terraform structure?</summary>
 
-→ Use separate directories per environment (e.g., `env/dev`, `env/stage`, `env/prod`) with separate state files.
-
-→ Alternatively, use Terraform workspaces for lighter isolation.
-
-→ Configure a separate remote backend per environment to prevent cross-environment state access.
-
-→ Use environment-specific `.tfvars` files for variable values.
-
-</details>
 
 <details>
-<summary>25. Terraform outputs are not available after deployment — how do you debug?</summary>
+<summary>24. Terraform outputs are not available after deployment — how do you debug?</summary>
 
 → Check if output blocks are defined in the root module.
 
@@ -781,7 +756,7 @@ resource "null_resource" "example" {
 </details>
 
 <details>
-<summary>26. Infrastructure deployment fails due to incorrect IAM permissions — how do you troubleshoot?</summary>
+<summary>25. Infrastructure deployment fails due to incorrect IAM permissions — how do you troubleshoot?</summary>
 
 → Check the service principal's RBAC role assignments on the resource group or subscription.
 
@@ -794,7 +769,7 @@ resource "null_resource" "example" {
 </details>
 
 <details>
-<summary>27. Terraform cannot find required modules — how do you fix module source issues?</summary>
+<summary>26. Terraform cannot find required modules — how do you fix module source issues?</summary>
 
 → Verify the `source` path in module blocks is correct.
 
@@ -807,7 +782,7 @@ resource "null_resource" "example" {
 </details>
 
 <details>
-<summary>28. Changes are applied to wrong environment — how do you prevent such mistakes?</summary>
+<summary>27. Changes are applied to wrong environment — how do you prevent such mistakes?</summary>
 
 → Use separate state files and backends per environment.
 
@@ -820,7 +795,7 @@ resource "null_resource" "example" {
 </details>
 
 <details>
-<summary>29. Terraform rollback is required after a failed deployment — how do you handle rollback strategy?</summary>
+<summary>28. Terraform rollback is required after a failed deployment — how do you handle rollback strategy?</summary>
 
 → Revert code to the last known good Git commit or tag.
 
@@ -831,7 +806,7 @@ resource "null_resource" "example" {
 </details>
 
 <details>
-<summary>30. How do you troubleshoot a complete infrastructure deployment failure using Terraform?</summary>
+<summary>29. How do you troubleshoot a complete infrastructure deployment failure using Terraform?</summary>
 
 → Check `terraform plan` output for errors or unexpected changes.
 
@@ -900,3 +875,376 @@ terraform {
 ---
 
 *Maintained for interview preparation. Answers are hidden by default — click any question to reveal.*
+
+
+## Basic Level
+
+<details>
+<summary>1. What is IaC and why Terraform?</summary>
+
+→ Keep infrastructure in version control, use remote locked state, and review every plan before apply. Example: a pull request runs fmt, validate, and plan; an approved pipeline applies the saved plan.
+
+</details>
+
+
+## Intermediate Level
+
+<details>
+<summary>1. 🔹 What is Terraform drift?</summary>
+
+→ 🔹 In a Dockerfile, explain CMD and ENTRYPOINT.
+
+</details>
+
+<details>
+<summary>2. ✅ What’s your approach for scanning IaC templates for misconfigurations before deployment?</summary>
+
+→ Put common jobs in a versioned reusable workflow or template with clear inputs and outputs. Pin trusted versions and allow team-specific parameters. Example: one shared build workflow accepts the runtime and test command.
+
+</details>
+
+<details>
+<summary>3. What happens if Terraform state is deleted in S3?</summary>
+
+→ Stop applies, restore the state from backend versioning or backup, then run terraform plan to compare it with live resources. If no backup exists, rebuild state with terraform import and verify each address before applying. Example: restore the prior S3 object version before any new apply.
+
+</details>
+
+
+
+<details>
+<summary>4. 1️⃣6️⃣ How do you dynamically retrieve VPC details from AWS to create an EC2 instance using IaC? (Can you write the code?)?</summary>
+
+→ A VPC is an isolated address space; subnets divide it across availability zones and route tables control paths. Keep application and database tiers private and allow only required traffic. Example: public ALB subnets forward to private app subnets.
+
+</details>
+
+<details>
+<summary>5. 1️⃣7️⃣ How do you manage unmanaged AWS resources in Terraform?</summary>
+
+→ Write a matching resource block, then import the live resource into that address and run plan until it proposes no replacement. Example: terraform import aws_vpc.main vpc-1234.
+
+</details>
+
+<details>
+<summary>6. 1️⃣8️⃣ How do you pass arguments to a VPC while using the terraform import command?</summary>
+
+→ Write a matching resource block, then import the live resource into that address and run plan until it proposes no replacement. Example: terraform import aws_vpc.main vpc-1234.
+
+</details>
+
+<details>
+<summary>7. 1️⃣9️⃣ What are the prerequisites before importing a VPC in Terraform?</summary>
+
+→ Write a matching resource block, then import the live resource into that address and run plan until it proposes no replacement. Example: terraform import aws_vpc.main vpc-1234.
+
+</details>
+
+<details>
+<summary>8. 2️⃣0️⃣ If an S3 bucket was created via Terraform but someone manually added a policy, how do you reconcile it using IaC?</summary>
+
+→ 🔹 Containerization &amp; Kubernetes
+
+</details>
+
+<details>
+<summary>9. 1️⃣4️⃣ What is Terraform?</summary>
+
+→ Keep infrastructure in version control, use remote locked state, and review every plan before apply. Example: a pull request runs fmt, validate, and plan; an approved pipeline applies the saved plan.
+
+</details>
+
+<details>
+<summary>10. 1️⃣5️⃣ How do you retrieve configuration values in Terraform?</summary>
+
+→ Use input variables for values that differ by environment, data sources for existing resources, and outputs for values other modules need. Keep secrets in a secret manager. Example: pass region through var.aws_region.
+
+</details>
+
+<details>
+<summary>11. 1️⃣6️⃣ Terraform vs CloudFormation — which is faster and easier?</summary>
+
+→ Keep infrastructure in version control, use remote locked state, and review every plan before apply. Example: a pull request runs fmt, validate, and plan; an approved pipeline applies the saved plan.
+
+</details>
+
+
+
+
+
+<details>
+<summary>12. How do you manage Terraform provider versioning?</summary>
+
+→ Pin provider versions in required_providers and use aliases for separate accounts or regions. Pass the needed alias into a module. Example: aws.west uses us-west-2 while aws.east uses us-east-1.
+
+</details>
+
+<details>
+<summary>13. What to do when your Terraform state file becomes too large?</summary>
+
+→ Use a remote backend with encryption, versioning, and locking so teams share one protected state. Keep separate state keys per environment. Example: store prod.tfstate and dev.tfstate as separate objects in a versioned S3 bucket.
+
+</details>
+
+<details>
+<summary>14. Terraform plan shows destroy + recreate for a critical DB — how to prevent downtime?</summary>
+
+→ GitHub Actions
+
+</details>
+
+<details>
+<summary>15. 4️⃣ How do you manage Terraform state across multiple environments safely?</summary>
+
+→ 5️⃣ Design a highly available Kubernetes cluster across multiple AZs.
+
+</details>
+
+
+
+<details>
+<summary>16. 3. What is the purpose of storing the Terraform state file in Amazon S3?</summary>
+
+→ 4. Write a basic Dockerfile. 5. Explain how to build a Docker image and deploy it to Kubernetes using CI/CD (Write Dockerfile, Kubernetes Deployment manifest, and CI/CD pipeline stages). 6. Write a Terraform configuration to create an S3 bucket.
+
+</details>
+
+<details>
+<summary>17. 11. What are terraform taint and terraform import, and when do you use them?</summary>
+
+→ 🔹 Level 2 – Troubleshooting, Architecture &amp; Experience
+
+</details>
+
+<details>
+<summary>18. 3. You accidentally ran terraform destroy instead of terraform apply. How would you handle this situation?</summary>
+
+→ terraform plan previews the changes; terraform apply executes the approved plan. Review replacement and deletion actions before applying. Example: run plan in a pull request and apply the saved plan after approval.
+
+</details>
+
+<details>
+<summary>19. 3. How do you call a Terraform module from another module or root module?</summary>
+
+→ Put reusable resources in versioned modules with a small set of typed inputs and useful outputs. Keep environment configuration in separate root folders. Example: modules/vpc is called by env/dev and env/prod with different CIDR values.
+
+</details>
+
+<details>
+<summary>20. 10. If two engineers run Terraform apply at the same time, what problem can occur and how do you prevent it?</summary>
+
+→ These questions don’t test memorization. They test real DevOps experience.
+
+</details>
+
+
+
+<details>
+<summary>21. • How do you handle secrets in Terraform?</summary>
+
+→ 8️⃣ Monitoring &amp; Production Debugging
+
+</details>
+
+
+
+<details>
+<summary>22. 2. What is terraform refresh and is it recommended to use?</summary>
+
+→ A refresh updates state from live infrastructure. Prefer terraform plan, which refreshes and shows proposed changes; avoid relying on the deprecated standalone refresh workflow. Example: plan reveals a tag changed in the console.
+
+</details>
+
+<details>
+<summary>23. 3. What is a provider alias in Terraform?</summary>
+
+→ Pin provider versions in required_providers and use aliases for separate accounts or regions. Pass the needed alias into a module. Example: aws.west uses us-west-2 while aws.east uses us-east-1.
+
+</details>
+
+<details>
+<summary>24. 4. What are Terraform meta-arguments?</summary>
+
+→ Keep infrastructure in version control, use remote locked state, and review every plan before apply. Example: a pull request runs fmt, validate, and plan; an approved pipeline applies the saved plan.
+
+</details>
+
+<details>
+<summary>25. 6. How do you make a resource no longer managed by Terraform?</summary>
+
+→ Use a removed block or terraform state rm when you want Terraform to forget a resource without deleting it. Use destroy -target only when you intend to delete it. Example: remove a resource from state before handing it to another team.
+
+</details>
+
+<details>
+<summary>26. 7. You want to destroy a particular resource from Terraform template. How do you do it?</summary>
+
+→ Keep infrastructure in version control, use remote locked state, and review every plan before apply. Example: a pull request runs fmt, validate, and plan; an approved pipeline applies the saved plan.
+
+</details>
+
+<details>
+<summary>27. 9. If you use variables in backend configuration and run terraform init, will it initialize successfully?</summary>
+
+→ Use a remote backend with encryption, versioning, and locking so teams share one protected state. Keep separate state keys per environment. Example: store prod.tfstate and dev.tfstate as separate objects in a versioned S3 bucket.
+
+</details>
+
+<details>
+<summary>28. 10. What is the variable precedence order in Terraform?</summary>
+
+→ Use input variables for values that differ by environment, data sources for existing resources, and outputs for values other modules need. Keep secrets in a secret manager. Example: pass region through var.aws_region.
+
+</details>
+
+<details>
+<summary>29. 11. Terraform is taking a very long time to create resources — how do you debug where it is lagging?</summary>
+
+→ Keep infrastructure in version control, use remote locked state, and review every plan before apply. Example: a pull request runs fmt, validate, and plan; an approved pipeline applies the saved plan.
+
+</details>
+
+<details>
+<summary>30. 12. What are the different Terraform log levels and how can you store Terraform logs?</summary>
+
+→ Set TF_LOG to TRACE, DEBUG, INFO, WARN, or ERROR and TF_LOG_PATH to save output. Use TRACE only briefly because logs can expose sensitive data. Example: set TF_LOG=INFO during a provider issue.
+
+</details>
+
+<details>
+<summary>31. 13. How do you ensure your Terraform code works consistently across all environments?</summary>
+
+→ Keep infrastructure in version control, use remote locked state, and review every plan before apply. Example: a pull request runs fmt, validate, and plan; an approved pipeline applies the saved plan.
+
+</details>
+
+<details>
+<summary>32. 14. What is terraform taint and is it still used today?</summary>
+
+→ The old taint command is deprecated; use terraform apply -replace=resource.address to request replacement. Do this only after reviewing the plan. Example: terraform apply -replace=aws_instance.web.
+
+</details>
+
+<details>
+<summary>33. 15. If you are given a directory that contains a Terraform state file, how will you know what resources were created?</summary>
+
+→ Use a remote backend with encryption, versioning, and locking so teams share one protected state. Keep separate state keys per environment. Example: store prod.tfstate and dev.tfstate as separate objects in a versioned S3 bucket.
+
+</details>
+
+<details>
+<summary>34. 17. Terraform created a resource, but you manually changed it. For the next apply you want the manual changes to remain. What would you modify in the template?</summary>
+
+→ Run terraform plan to identify the live change. If it is intended, update the HCL to match; if not, apply the reviewed configuration to restore the declared value. Example: update the bucket policy in code before the next apply.
+
+</details>
+
+<details>
+<summary>35. 18. You want a resource to be recreated every time Terraform runs. What would you do?</summary>
+
+→ The old taint command is deprecated; use terraform apply -replace=resource.address to request replacement. Do this only after reviewing the plan. Example: terraform apply -replace=aws_instance.web.
+
+</details>
+
+<details>
+<summary>36. 3. Suppose your Terraform state file gets corrupted or out of sync. What steps would you take to recover from that?</summary>
+
+→ Use a remote backend with encryption, versioning, and locking so teams share one protected state. Keep separate state keys per environment. Example: store prod.tfstate and dev.tfstate as separate objects in a versioned S3 bucket.
+
+</details>
+
+<details>
+<summary>37. 6. There’s an existing AWS VPC created manually, but now you want to manage it through Terraform. How would you import it and make sure nothing breaks?</summary>
+
+→ Run terraform plan to identify the live change. If it is intended, update the HCL to match; if not, apply the reviewed configuration to restore the declared value. Example: update the bucket policy in code before the next apply.
+
+</details>
+
+
+
+<details>
+<summary>38. 10. If you had to create resources across two different AWS accounts using Terraform, how would you set that up?</summary>
+
+→ Pin provider versions in required_providers and use aliases for separate accounts or regions. Pass the needed alias into a module. Example: aws.west uses us-west-2 while aws.east uses us-east-1.
+
+</details>
+
+<details>
+<summary>39. 12. If someone manually changed an S3 bucket policy that was originally created with Terraform, how would you deal with that kind of drift?</summary>
+
+→ Run terraform plan to identify the live change. If it is intended, update the HCL to match; if not, apply the reviewed configuration to restore the declared value. Example: update the bucket policy in code before the next apply.
+
+</details>
+
+<details>
+<summary>40. 4. What is Terraform and how does it work?</summary>
+
+→ Keep infrastructure in version control, use remote locked state, and review every plan before apply. Example: a pull request runs fmt, validate, and plan; an approved pipeline applies the saved plan.
+
+</details>
+
+<details>
+<summary>41. 5. How do you secure the Terraform state file (tf.state)?</summary>
+
+→ 6. Explain important Terraform commands.
+
+</details>
+
+<details>
+<summary>42. 7. What is the difference between terraform plan and terraform apply?</summary>
+
+→ terraform plan previews the changes; terraform apply executes the approved plan. Review replacement and deletion actions before applying. Example: run plan in a pull request and apply the saved plan after approval.
+
+</details>
+
+<details>
+<summary>43. 13. what are all the loops available in Terraform?</summary>
+
+→ Use count for similar numbered resources and for_each when each resource needs a stable key; use dynamic blocks for repeated nested blocks. Example: for_each = var.instances creates one instance per map entry.
+
+</details>
+
+<details>
+<summary>44. 14. I'm having a database, middle server, and presentation layer, that is web servers. So everything, I set it in Terraform. I have created everything in Terraform. I need to create all these things on daily basis. I need to give Terraform apply. And if necessary, it will create a resource. And at evening, need to destroy the things. Okay. So what's happening?</summary>
+
+→ terraform plan previews the changes; terraform apply executes the approved plan. Review replacement and deletion actions before applying. Example: run plan in a pull request and apply the saved plan after approval.
+
+</details>
+
+
+
+
+
+<details>
+<summary>45. 8. How do you structure Terraform repos and remote S3 state across DEV, QA, UAT, and PROD?</summary>
+
+→ Use a remote backend with encryption, versioning, and locking so teams share one protected state. Keep separate state keys per environment. Example: store prod.tfstate and dev.tfstate as separate objects in a versioned S3 bucket.
+
+</details>
+
+
+
+<details>
+<summary>46. 10. How do you create Kubernetes clusters using Terraform? Explain control plane and worker nodes.?</summary>
+
+→ terraform plan previews the changes; terraform apply executes the approved plan. Review replacement and deletion actions before applying. Example: run plan in a pull request and apply the saved plan after approval.
+
+</details>
+
+
+## Advanced Level
+
+<details>
+<summary>1. 3. You’re asked to migrate a Terraform backend from S3 to GCS without breaking concurrent CI pipelines. How do you plan for state locking, parallel applies, and drift protection during migration?</summary>
+
+→ 4. A new container image passed CI but failed readiness probes in production.
+
+</details>
+
+<details>
+<summary>2. 2. What is the recommended folder structure for a production-grade Terraform project?</summary>
+
+→ Put reusable resources in versioned modules with a small set of typed inputs and useful outputs. Keep environment configuration in separate root folders. Example: modules/vpc is called by env/dev and env/prod with different CIDR values.
+
+</details>
+

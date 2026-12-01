@@ -1,7 +1,7 @@
 # Azure DevOps / CI-CD
 
 <details>
-<summary>1. You have a .NET application that needs to be deployed to Azure. Describe the steps to set up a CI/CD pipeline in Azure DevOps.</summary>
+<summary>1. You have a .NET application that needs to be deployed to Azure. Describe the steps to set up a CI/CD pipeline in Azure DevOps.?</summary>
 
 → **Step 1**: Create a project and repo in Azure DevOps; push code.
 
@@ -77,7 +77,7 @@ steps:
 </details>
 
 <details>
-<summary>4. Explain the purpose of an ARM template and how you can incorporate it into your Azure DevOps pipeline.</summary>
+<summary>4. Explain the purpose of an ARM template and how you can incorporate it into your Azure DevOps pipeline.?</summary>
 
 → ARM (Azure Resource Manager) templates are declarative JSON files that define Azure infrastructure.
 
@@ -111,7 +111,7 @@ steps:
 </details>
 
 <details>
-<summary>6. Difference between Azure DevOps YAML pipelines and classic (UI-based) pipelines.</summary>
+<summary>6. Difference between Azure DevOps YAML pipelines and classic (UI-based) pipelines.?</summary>
 
 → **YAML pipelines**: Code (in Git) → PR review → version control, reusable templates, easier to share, better for IaC.
 
@@ -151,7 +151,7 @@ steps:
 </details>
 
 <details>
-<summary>9. Your team uses Terraform for infrastructure provisioning. Explain how to integrate Terraform with Azure DevOps.</summary>
+<summary>9. Your team uses Terraform for infrastructure provisioning. Explain how to integrate Terraform with Azure DevOps.?</summary>
 
 → **Step 1**: Store Terraform code in a repo.
 
@@ -179,19 +179,14 @@ steps:
 <details>
 <summary>10. What is Blue-Green deployment, and how can you set it up using Azure DevOps for an Azure-based application?</summary>
 
-→ Blue-green runs two identical production environments (blue = current, green = new version), and traffic is switched after validation.
 
-→ Setup in Azure DevOps:
-  - Two **deployment slots** on Azure App Service (or two sets of AKS deployments).
-  - Deploy new version to the staging/green slot.
-  - Warm up and smoke-test on green.
-  - Swap slots (`AzureAppServiceManage` task with `Swap Slots`).
-  - Keep blue available for instant rollback (swap back).
+
+? Blue-green deployment runs the new version in a separate environment. Validate it, then switch traffic; if health checks fail, route traffic back. It gives fast rollback but needs capacity for both versions and compatible data changes.
 
 </details>
 
 <details>
-<summary>11. Describe how you can implement a canary deployment strategy in Azure DevOps.</summary>
+<summary>11. Describe how you can implement a canary deployment strategy in Azure DevOps.?</summary>
 
 → Deploy the new version to a small subset of users (e.g., 5%) before full rollout.
 
@@ -205,7 +200,7 @@ steps:
 </details>
 
 <details>
-<summary>12. You need to build a containerized application and deploy it to AKS. Explain the steps involved in setting up a CI/CD pipeline for this scenario.</summary>
+<summary>12. You need to build a containerized application and deploy it to AKS. Explain the steps involved in setting up a CI/CD pipeline for this scenario.?</summary>
 
 → **Step 1**: Build the Docker image in the pipeline.
 
@@ -375,3 +370,14 @@ trigger:
 </details>
 
 ---
+
+
+## Intermediate Level
+
+<details>
+<summary>1. 6. A regulated client needs compliance and data residency. How do you design governance with Azure Policy, Defender for Cloud and Key Vault?</summary>
+
+→ 7. Design disaster recovery for a critical application with a 15-minute RPO and a 1-hour RTO.
+
+</details>
+
