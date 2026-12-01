@@ -17,7 +17,7 @@ This guide explains **Syntax and Semantics** in a simple, beginner-friendly way 
 
 ----------------------------------------------
 
-## 🔹 What is Syntax?
+## What is Syntax?
 
 **Syntax** refers to the rules of writing Python code.
 
@@ -40,7 +40,7 @@ print "Hello World"
 
 ----------------------------------------------
 
-## 🔹 What is Semantics?
+## What is Semantics?
 
 **Semantics** refers to the **meaning of the code**.
 

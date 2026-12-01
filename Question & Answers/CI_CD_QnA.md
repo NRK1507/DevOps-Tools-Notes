@@ -299,7 +299,7 @@ Answers are hidden by default - click a question to reveal the answer.
 <details>
 <summary>40. What steps exist in a typical CI/CD pipeline?</summary>
 
-→ 5️⃣ Docker
+→ Docker
 
 </details>
 

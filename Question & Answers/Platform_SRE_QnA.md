@@ -86,7 +86,7 @@ Answers are hidden by default - click a question to reveal the answer.
 </details>
 
 <details>
-<summary>2. 1️⃣9️⃣ How would you investigate and resolve a production reliability issue?</summary>
+<summary>2. How would you investigate and resolve a production reliability issue?</summary>
 
 → First, I would check monitoring dashboards and alerts to identify the issue. Then I would check application logs, CPU, memory, and network usage to find the root cause. If needed, I would roll back the recent deployment to restore service. After resolving the issue, I would monitor the application and implement preventive measures. Interview tip: Identify the issue → Find the root cause → Restore service → Prevent it from happening again.
 

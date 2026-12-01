@@ -20,21 +20,21 @@ Answers are hidden by default - click a question to reveal the answer.
 ## Intermediate Level
 
 <details>
-<summary>1. 🔹 In your pipeline, how would you maintain security?</summary>
+<summary>1. In your pipeline, how would you maintain security?</summary>
 
 → I secure pipelines by using Azure Key Vault for secrets, least-privilege identities, vulnerability scanning, artifact integrity checks, protected branches, and gated approvals for sensitive environments Pipeline retrieves secrets at runtime: - task: AzureKeyVault@2 inputs: KeyVaultName: my-keyvault SecretsFilter: '*'
 
 </details>
 
 <details>
-<summary>2. 🔹 What governance policies do you use in pipelines?</summary>
+<summary>2. What governance policies do you use in pipelines?</summary>
 
 → I combine automated policy checks, secure identity/secrets, mandatory approvals for sensitive environments, security scans, and centralized logging—using Azure-native tools—so pipelines are fast but compliant and auditable. Policy-as-code / Compliance checks Why: Prevents non-compliant resources from being deployed. Azure example: Assign an Azure Policy (or initiative) to block public IPs or enforce tagging before deployment. CLI hint: az policy assignment create --name "enforce-tags" --scope /subscriptions/&lt;id&gt; --policy &lt;policyDefinitionId&gt; Least-privilege &amp; scoped identities
 
 </details>
 
 <details>
-<summary>3. 🔹 How do you manage secrets?</summary>
+<summary>3. How do you manage secrets?</summary>
 
 → I store secrets centrally in Azure Key Vault, grant access via least-privilege identities (Managed Identity / scoped Service Principal / Workload Identity for AKS), fetch secrets at runtime (pipelines/Apps/Terraform), enforce access controls &amp; logging, and rotate/monitor secrets regularly.”
 
@@ -76,7 +76,7 @@ Answers are hidden by default - click a question to reveal the answer.
 </details>
 
 <details>
-<summary>9. 7️⃣ How would you secure secrets in a CI/CD pipeline?</summary>
+<summary>9. How would you secure secrets in a CI/CD pipeline?</summary>
 
 → Define the pipeline as code, protect secrets, validate changes before deployment, and use approvals and health checks for production. Example: run tests and image scanning on each pull request.
 

@@ -10,7 +10,7 @@ Answers are hidden by default - click a question to reveal the answer.
 ## Intermediate Level
 
 <details>
-<summary>1. 🔹 What is Ansible Galaxy?</summary>
+<summary>1. What is Ansible Galaxy?</summary>
 
 → Azure &amp; Cloud Infrastructure
 

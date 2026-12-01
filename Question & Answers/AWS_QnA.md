@@ -103,42 +103,42 @@ Answers are hidden by default - click a question to reveal the answer.
 </details>
 
 <details>
-<summary>7. 8️⃣ What AWS services are you proficient in?</summary>
+<summary>7. What AWS services are you proficient in?</summary>
 
 → Use IAM roles instead of stored keys, private subnets for workloads, security groups with narrow rules, and monitoring for health and cost. Example: EC2 accesses S3 through its instance role and an S3 endpoint.
 
 </details>
 
 <details>
-<summary>8. 9️⃣ How would you access data in an S3 bucket from Account A when your application runs on an EC2 instance in Account B?</summary>
+<summary>8. How would you access data in an S3 bucket from Account A when your application runs on an EC2 instance in Account B?</summary>
 
 → Create a role in the bucket account that trusts the application account, grant that role only the needed S3 actions, and let the EC2 instance assume it through its instance profile. Add a bucket policy for the role. Example: allow s3:GetObject on one bucket prefix.
 
 </details>
 
 <details>
-<summary>9. 🔟 How do you provide access to an S3 bucket, and what permissions need to be set on the bucket side?</summary>
+<summary>9. How do you provide access to an S3 bucket, and what permissions need to be set on the bucket side?</summary>
 
 → Block public access, enable encryption and versioning, and grant least-privilege access through IAM roles and bucket policies. Use TLS and audit access. Example: allow one application role s3:GetObject on its required prefix only.
 
 </details>
 
 <details>
-<summary>10. 1️⃣2️⃣ For an EC2 instance in a private subnet, how can it download packages from the internet without using a NAT Gateway or Bastion Host? Are there alternative AWS services for this?</summary>
+<summary>10. For an EC2 instance in a private subnet, how can it download packages from the internet without using a NAT Gateway or Bastion Host? Are there alternative AWS services for this?</summary>
 
 → Use VPC endpoints for supported AWS services such as S3, Systems Manager, and package mirrors. For arbitrary internet sites, use a NAT Gateway or controlled proxy; endpoints do not provide general internet access. Example: an S3 gateway endpoint avoids NAT for S3 downloads.
 
 </details>
 
 <details>
-<summary>11. 1️⃣4️⃣ If your application is hosted in S3 and users are globally distributed, how can you reduce latency?</summary>
+<summary>11. If your application is hosted in S3 and users are globally distributed, how can you reduce latency?</summary>
 
 → Use CloudFront to cache static content at edge locations and keep the origin in a suitable region. Set cache headers and invalidate only when needed. Example: serve versioned images from S3 through CloudFront.
 
 </details>
 
 <details>
-<summary>12. 1️⃣3️⃣ What is EC2? (Explain it to a 10-year-old)?</summary>
+<summary>12. What is EC2? (Explain it to a 10-year-old)?</summary>
 
 → Use IAM roles instead of stored keys, private subnets for workloads, security groups with narrow rules, and monitoring for health and cost. Example: EC2 accesses S3 through its instance role and an S3 endpoint.
 
@@ -245,7 +245,7 @@ Answers are hidden by default - click a question to reveal the answer.
 </details>
 
 <details>
-<summary>27. 1️⃣ What is the difference between ALB and NLB? Explain real-world use cases.?</summary>
+<summary>27. What is the difference between ALB and NLB? Explain real-world use cases.?</summary>
 
 
 
@@ -254,21 +254,21 @@ Answers are hidden by default - click a question to reveal the answer.
 </details>
 
 <details>
-<summary>28. 2️⃣ How would you mitigate a DDoS attack using AWS WAF?</summary>
+<summary>28. How would you mitigate a DDoS attack using AWS WAF?</summary>
 
 → I would use AWS WAF to protect the application by blocking suspicious traffic. I would configure rate-limiting rules, block malicious IP addresses, and use managed rules to filter unwanted requests. I would also enable AWS Shield for additional DDoS protection and monitor traffic using CloudWatch.” Azure equivalent: Azure WAF with Azure DDoS Protection.
 
 </details>
 
 <details>
-<summary>29. 1️⃣3️⃣ What are Custom Resource Definitions (CRDs), and when would you use them?</summary>
+<summary>29. What are Custom Resource Definitions (CRDs), and when would you use them?</summary>
 
 → CRDs allow us to create our own custom resources in Kubernetes. We use them when built-in Kubernetes resources are not enough. For example, in AKS, we can use CRDs with tools like cert-manager to manage SSL certificates automatically.
 
 </details>
 
 <details>
-<summary>30. 1️⃣5️⃣ How do you create Grafana dashboards and configure panels?</summary>
+<summary>30. How do you create Grafana dashboards and configure panels?</summary>
 
 → I connect Grafana to Prometheus as a data source. Then I create a dashboard, add panels, and write PromQL queries to display metrics like CPU, memory, and pod usage. I also configure thresholds and alerts to monitor application health.” Example: CPU usage – Gauge panel. Memory usage – Time series panel. Pod status – Stat panel. Application requests – Time series panel.
 

@@ -73,21 +73,21 @@ Answers are hidden by default - click a question to reveal the answer.
 ## Intermediate Level
 
 <details>
-<summary>1. 🔹 What is configuration drift?</summary>
+<summary>1. What is configuration drift?</summary>
 
 → Configuration drift happens when cloud resources are changed manually and no longer match what’s defined in IaC, leading to inconsistencies.
 
 </details>
 
 <details>
-<summary>2. 🔹 How do you handle migrations or upgrades from older to newer versions (including databases)?</summary>
+<summary>2. How do you handle migrations or upgrades from older to newer versions (including databases)?</summary>
 
 → Back up first, test the exact path in staging, deploy with a safe strategy, run idempotent migrations, monitor, and keep an easy rollback path.
 
 </details>
 
 <details>
-<summary>3. 🔹 My application is running and consuming a lot of space. How would you reallocate resources to free up space for this app?</summary>
+<summary>3. My application is running and consuming a lot of space. How would you reallocate resources to free up space for this app?</summary>
 
 → First identify whether the limit is disk, memory, CPU, or container storage; use df/du for disk and top/free for memory. Clean safe temporary or unused files, then right-size storage or limits. Example: prune unused container images after checking they are not used by running workloads.
 
@@ -257,68 +257,68 @@ Answers are hidden by default - click a question to reveal the answer.
 <details>
 <summary>27. How do you create alerts for high CPU or memory usage?</summary>
 
-→ 🔹 General &amp; Daily Responsibilities
+→ General &amp; Daily Responsibilities
 
 </details>
 
 <details>
-<summary>28. 1️⃣ What are your daily responsibilities as a DevOps engineer?</summary>
+<summary>28. What are your daily responsibilities as a DevOps engineer?</summary>
 
 → Describe the real work: maintain CI/CD and infrastructure, review changes, monitor services, respond to incidents, automate toil, and coordinate with developers and security. Example: review a deployment plan in the morning and improve a noisy alert after an incident.
 
 </details>
 
 <details>
-<summary>29. 4️⃣ How do you handle the continuous delivery (CD) aspect in your projects?</summary>
+<summary>29. How do you handle the continuous delivery (CD) aspect in your projects?</summary>
 
 → Automate build, tests, scans, and artifact publishing, then promote the same artifact through environments with approval or health gates. Example: deploy to staging after merge and require production approval.
 
 </details>
 
 <details>
-<summary>30. 5️⃣ What methods do you use to check for code vulnerabilities?</summary>
+<summary>30. What methods do you use to check for code vulnerabilities?</summary>
 
 → Store secrets in a managed vault, grant access to a workload identity with least privilege, and rotate and audit access. Scan code and images before release. Example: a pipeline retrieves a Key Vault secret at run time and masks it in logs.
 
 </details>
 
 <details>
-<summary>31. 6️⃣ Can you share an example of a complex automation script you've written?</summary>
+<summary>31. Can you share an example of a complex automation script you've written?</summary>
 
 → Choose a real script and explain its inputs, safeguards, logging, failure handling, and result. Example: a backup script checks free space, copies changed files, verifies checksums, and alerts if a copy fails.
 
 </details>
 
 <details>
-<summary>32. 7️⃣ How do you approach troubleshooting and debugging automation scripts?</summary>
+<summary>32. How do you approach troubleshooting and debugging automation scripts?</summary>
 
-→ 🔹 AWS &amp; Cloud Infrastructure
+→ AWS &amp; Cloud Infrastructure
 
 </details>
 
 <details>
-<summary>33. 1️⃣2️⃣ Which cloud service have you mostly used and why?</summary>
+<summary>33. Which cloud service have you mostly used and why?</summary>
 
 → Name the cloud you actually used, the services, and what you operated; do not claim experience you do not have. Example: describe using EC2, S3, IAM, and CloudWatch to host and monitor a service.
 
 </details>
 
 <details>
-<summary>34. 2️⃣2️⃣ What tools did you use in your project?</summary>
+<summary>34. What tools did you use in your project?</summary>
 
 → Group tools by purpose and state what you personally used: source control, CI/CD, IaC, containers, cloud, and monitoring. Example: GitHub Actions builds an image, Terraform provisions AWS, and Prometheus monitors it.
 
 </details>
 
 <details>
-<summary>35. 2️⃣4️⃣ How are you using AI in your DevOps projects?</summary>
+<summary>35. How are you using AI in your DevOps projects?</summary>
 
 → Use AI to draft scripts, summarize logs, or explain configuration, then review the output and run normal tests and security checks. Do not send secrets or customer data. Example: ask AI to explain a failed pipeline log, then verify the suggested fix.
 
 </details>
 
 <details>
-<summary>36. 2️⃣5️⃣ Do you have any questions for the interviewer?</summary>
+<summary>36. Do you have any questions for the interviewer?</summary>
 
 → The interview was very technical – they asked deep, practical questions on:
 
@@ -518,7 +518,7 @@ Answers are hidden by default - click a question to reveal the answer.
 <details>
 <summary>64. 4+ Years DevOps Experience? These Are the Interview Questions You Should Be Ready For?</summary>
 
-→ Many engineers spend weeks preparing for DevOps interviews but still feel unprepared when the real questions come. After talking with several hiring managers and engineers who recently cracked DevOps roles, I noticed a pattern. Most interviews focus less on tool definitions and more on how you think when production systems break. Here are some common DevOps interview questions for 4+ years experience that you should practice 👇 1️⃣ Linux Troubleshooting Interviewer may ask:
+→ Many engineers spend weeks preparing for DevOps interviews but still feel unprepared when the real questions come. After talking with several hiring managers and engineers who recently cracked DevOps roles, I noticed a pattern. Most interviews focus less on tool definitions and more on how you think when production systems break. Here are some common DevOps interview questions for 4+ years experience that you should practice 👇 Linux Troubleshooting Interviewer may ask:
 
 </details>
 
@@ -539,7 +539,7 @@ Answers are hidden by default - click a question to reveal the answer.
 <details>
 <summary>67. • Difference between soft link and hard link?</summary>
 
-→ 2️⃣ Networking Basics
+→ Networking Basics
 
 </details>
 
@@ -548,7 +548,7 @@ Answers are hidden by default - click a question to reveal the answer.
 <details>
 <summary>68. • How do you debug a failing pod?</summary>
 
-→ 7️⃣ Infrastructure as Code
+→ Infrastructure as Code
 
 </details>
 
@@ -564,7 +564,7 @@ Answers are hidden by default - click a question to reveal the answer.
 <details>
 <summary>70. What was the hardest DevOps interview question you faced?</summary>
 
-→ allowed (shared network namespace). 6️⃣ HPA metrics server down → scaling freezes at current replicas. 7️⃣ Delete ServiceAccount → mounted tokens become invalid but remain until Pod restart. 8️⃣ Strict anti-affinity → yes, it can cause scheduling deadlocks.
+→ allowed (shared network namespace). HPA metrics server down → scaling freezes at current replicas. Delete ServiceAccount → mounted tokens become invalid but remain until Pod restart. Strict anti-affinity → yes, it can cause scheduling deadlocks.
 
 </details>
 
@@ -760,14 +760,14 @@ Answers are hidden by default - click a question to reveal the answer.
 </details>
 
 <details>
-<summary>98. 3️⃣ How would you restrict application access to only 500 users?</summary>
+<summary>98. How would you restrict application access to only 500 users?</summary>
 
 → I would use Amazon Cognito or AWS IAM Identity Center to manage user access. I would create an approved group of 500 users and allow only those users to access the application. All other users would be denied access. Azure equivalent: use Azure Entra ID security groups and allow only the 500 approved users to access the application.
 
 </details>
 
 <details>
-<summary>99. 5️⃣ What are static pods, and when are they used?</summary>
+<summary>99. What are static pods, and when are they used?</summary>
 
 → Static pods are managed directly by the Kubelet instead of the Kubernetes API server. They are created using YAML files stored on the worker node. They are mainly used to run critical Kubernetes components like the API server, etcd, and controller manager.
 
@@ -882,7 +882,7 @@ Answers are hidden by default - click a question to reveal the answer.
 </details>
 
 <details>
-<summary>2. 1️⃣7️⃣ How do you handle a production failure or outage?</summary>
+<summary>2. How do you handle a production failure or outage?</summary>
 
 → Confirm impact, check dashboards and recent changes, inspect logs and dependency health, then mitigate with a rollback or traffic shift. Verify the user path and communicate status. Example: restore the last healthy release before deeper debugging.
 
@@ -896,28 +896,28 @@ Answers are hidden by default - click a question to reveal the answer.
 </details>
 
 <details>
-<summary>4. 9️⃣ How do you implement GitOps in production?</summary>
+<summary>4. How do you implement GitOps in production?</summary>
 
 → GitHub Actions starts from workflow events such as push, pull_request, schedule, or workflow_dispatch. Define event filters in the on block. Example: run tests for every pull request targeting main.
 
 </details>
 
 <details>
-<summary>5. 1️⃣2️⃣ How would you migrate a monolithic app to microservices?</summary>
+<summary>5. How would you migrate a monolithic app to microservices?</summary>
 
 → Start by identifying domain boundaries and extract one low-risk capability behind an API; add observability and automated tests before moving more. Avoid a full rewrite. Example: move notifications to a separate service while the core app remains unchanged.
 
 </details>
 
 <details>
-<summary>6. 1️⃣4️⃣ How do you design disaster recovery with defined RTO &amp; RPO?</summary>
+<summary>6. How do you design disaster recovery with defined RTO &amp; RPO?</summary>
 
 → RTO is the maximum acceptable recovery time; RPO is the maximum acceptable data loss. Choose replication and backup based on those targets, then test failover. Example: a 15-minute RPO needs replication or backups no more than 15 minutes behind.
 
 </details>
 
 <details>
-<summary>7. 1️⃣5️⃣ Production server CPU is 100% at 2 AM – what is your first action?</summary>
+<summary>7. Production server CPU is 100% at 2 AM – what is your first action?</summary>
 
 → Round 1: Kubernetes &amp; Networking Foundation
 
