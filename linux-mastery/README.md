@@ -1,124 +1,29 @@
-# 🐧 Linux for DevOps & Platform Engineers
+# Linux for DevOps & Platform Engineers
 
-This repository is a **structured, hands-on Linux learning path** designed to take you from:
+A practical learning path from Linux fundamentals to production troubleshooting. Topics progress from beginner commands to the tools commonly used by DevOps and Platform Engineers in operations, automation, and incident response.
 
-➡ Beginner → Intermediate → Advanced → Senior DevOps Engineer
+## Learning Path
 
----
+| # | Topic | Folder | Focus |
+| --- | --- | --- | --- |
+| 01 | Basics | [Topic](01-basics/Introduction.md) · [Assessment](01-basics/assessment.md) | Shell, navigation, commands, exit codes, redirection |
+| 02 | File Management | [Topic](02-file-management/permissions.md) · [Assessment](02-file-management/assessment.md) | Files, search, permissions, archives, Vim |
+| 03 | System & Processes | [Packages](03-system/package-management.md) · [Processes](03-system/process-management.md) · [Monitoring](03-system/system-monitoring.md) · [Assessment](03-system/assessment.md) | Package managers, processes, host monitoring |
+| 04 | Users & Access Control | [Topic](04-users%20%26%20Access%20Control/users.md) · [Assessment](04-users%20%26%20Access%20Control/assessment.md) | Accounts, groups, sudo, least privilege |
+| 05 | Networking | [Topic](05-networking/networking.md) · [Assessment](05-networking/assessment.md) | IP, DNS, routes, ports, connectivity |
+| 06 | Services | [Topic](06-services/service_management.md) · [Assessment](06-services/assessment.md) | systemd, journalctl, service units |
+| 07 | DevOps Use Cases | [Topic](07-devops-usecases/usecases.md) · [Assessment](07-devops-usecases/assessment.md) | Production incident workflows and automation |
+| 08 | Filesystem | [Topic](08-filesystem/filesystem.md) · [Assessment](08-filesystem/assessment.md) | Capacity, inodes, mounts, storage |
+| 09 | Logs & Debugging | [Topic](09-logs-and-debugging/log_and_debug.md) · [Assessment](09-logs-and-debugging/assessment.md) | Journal, log search, rotation, investigation |
 
-## 🚀 Why Linux?
+## How to Use This Reference
 
-Linux is the backbone of:
-- Cloud (Azure, AWS, GCP)
-- Containers (Docker, Kubernetes)
-- CI/CD pipelines
-- Automation tools (Terraform, Ansible)
+- Start with sections 01–02, then work through the sections in order.
+- **Important** labels and practical examples emphasize commands used frequently in production operations.
+- Check command availability and distribution differences before using examples: Linux distributions, package managers, service managers, and optional utilities vary.
+- Practice in a disposable Linux VM or container. Understand the effect of commands that change permissions, accounts, services, mounts, packages, or data before running them on production hosts.
+- Use local help (`man command`, `command --help`) to inspect options on the target system.
 
-Without strong Linux skills, you cannot become a **Senior DevOps / Platform Engineer**.
+## Outcomes
 
----
-
-## 📚 Learning Path
-
-### 🟢 1. Basics
-- What is Linux?
-- File system & directories
-- Basic commands
-
-📂 Folder: `01-basics/`
-
----
-
-### 🟡 2. File & Permission Management
-- CRUD operations on files
-- Permissions (chmod, chown)
-- Vim editor (must-have skill)
-
-📂 Folder: `02-file-management/`
-
----
-
-### 🔵 3. System & Process Management
-- Process lifecycle
-- Monitoring (top, htop)
-- Package installation
-
-📂 Folder: `03-system/`
-
----
-
-### 🟣 4. User & Access Control
-- User creation
-- Groups & permissions
-- Sudo access (important for production)
-
-📂 Folder: `04-users/`
-
----
-
-### 🔴 5. Networking (DevOps Critical)
-- IP, DNS, routing
-- Debugging connectivity
-- Port & service checks
-
-📂 Folder: `05-networking/`
-
----
-
-### ⚙️ 6. Service Management
-- systemctl
-- Logs using journalctl
-- Creating custom services
-
-📂 Folder: `06-services/`
-
----
-
-### 🔥 7. Real DevOps Use Cases
-- Debugging production issues
-- Log analysis
-- Deployment troubleshooting
-
-📂 Folder: `07-devops-usecases/`
-
----
-
-## 🧪 Practice
-
-Hands-on exercises are available:
-- Beginner → `exercises/beginner.md`
-- Intermediate → `exercises/intermediate.md`
-- Advanced → `exercises/advanced.md`
-
----
-
-## 🧠 Goal
-
-By completing this repo, you will be able to:
-
-Debug production issues  
-Manage Linux servers confidently  
-Work with CI/CD pipelines  
-Handle real DevOps incidents  
-
----
-
-## 📌 Pro Tip
-
-Don't just read — **execute every command on a Linux VM (AWS, Azure or GCP recommended)**.
-
----
-
-## ⭐ Contribution
-
-Feel free to improve this repository with:
-- More real-world scenarios
-- Automation scripts
-- Kubernetes/Linux integrations
-
----
-
-## 🏁 Final Outcome
-
-This repo is designed to help you reach:
-DevOps / Platform Engineer Level**
+After working through these sections, you should be able to inspect a Linux host, manage files and access, troubleshoot processes and network paths, operate systemd services, and investigate common production incidents with a clear sequence of checks.
