@@ -381,14 +381,14 @@ Answers are hidden by default - click a question to reveal the answer.
 </details>
 
 <details>
-<summary>45. 👉 How is this possible? Name at least 5 real reasons and how you'd confirm each.?</summary>
+<summary>45. How is this possible? Name at least 5 real reasons and how you'd confirm each.?</summary>
 
 → Expected areas: Service mesh misconfig Env var / config drift Downstream dependency failures TLS / cert expiry Cache poisoning
 
 </details>
 
 <details>
-<summary>46. 👉 How would you redesign it without increasing cost?</summary>
+<summary>46. How would you redesign it without increasing cost?</summary>
 
 → They want: Understanding of blast radius, canary, progressive delivery, not speed obsession.
 
@@ -409,63 +409,63 @@ Answers are hidden by default - click a question to reveal the answer.
 </details>
 
 <details>
-<summary>49. 👉 As DevOps, what levers can you still pull to improve performance?</summary>
+<summary>49. As DevOps, what levers can you still pull to improve performance?</summary>
 
 → Check latency by dependency, right-size bottlenecks, cache safe repeated reads, and remove avoidable network hops. Validate with load tests and user-facing latency. Example: add a cache for repeated product lookups after measuring database load.
 
 </details>
 
 <details>
-<summary>50. 👉 Which metrics prove your solution actually worked?</summary>
+<summary>50. Which metrics prove your solution actually worked?</summary>
 
 → Think: Connection pooling, query timeouts, request shaping, cache TTLs, read replicas, circuit breakers.
 
 </details>
 
 <details>
-<summary>51. 👉 Why might auto-failover NOT trigger?</summary>
+<summary>51. Why might auto-failover NOT trigger?</summary>
 
 → Failover may not trigger if health probes are too shallow, thresholds are not met, or the control plane cannot reach the target. Check probe results, routing policy, and provider events. Example: test a failed application health endpoint, not just a live VM.
 
 </details>
 
 <details>
-<summary>52. 👉 What signals should actually decide failover (not just health checks)?</summary>
+<summary>52. What signals should actually decide failover (not just health checks)?</summary>
 
 → Advanced: SLO-based routing, synthetic checks, business KPIs.
 
 </details>
 
 <details>
-<summary>53. 👉 Is the problem “solved”?</summary>
+<summary>53. Is the problem “solved”?</summary>
 
 → Call it solved only after user impact is gone, service indicators return to normal, and the root cause is understood. Track follow-up risks with owners. Example: keep monitoring after rollback because queued work may still be delayed.
 
 </details>
 
 <details>
-<summary>54. 👉 What long-term risks still exist?</summary>
+<summary>54. What long-term risks still exist?</summary>
 
 → Call it solved only after user impact is gone, service indicators return to normal, and the root cause is understood. Track follow-up risks with owners. Example: keep monitoring after rollback because queued work may still be delayed.
 
 </details>
 
 <details>
-<summary>55. 👉 What systemic changes would you implement?</summary>
+<summary>55. What systemic changes would you implement?</summary>
 
 → They test: Security mindset beyond rotation.
 
 </details>
 
 <details>
-<summary>56. 👉 Why can autoscaling degrade performance?</summary>
+<summary>56. Why can autoscaling degrade performance?</summary>
 
 → Scale out when a measured signal stays above a target and scale in gradually with a cooldown. Set minimum and maximum capacity and use health checks. Example: add an instance when average CPU stays above 70% for five minutes.
 
 </details>
 
 <details>
-<summary>57. 👉 How do you fix scaling logic itself?</summary>
+<summary>57. How do you fix scaling logic itself?</summary>
 
 → Expected: Cold starts, DB limits, queue depth mismatch, CPU ≠ business metric.
 
