@@ -1,34 +1,25 @@
-# Git and GitHub Learning Guide
+﻿# Git and GitHub Learning Guide
 
-A practical learning path for Git and GitHub, designed for DevOps and Platform Engineers preparing for interviews and working with real repositories, CI/CD pipelines, and production releases. Start with core concepts, then build toward team workflows, recovery, security, and operational use cases.
+A practical learning path for DevOps and Platform Engineers preparing for interviews and working with real repositories, CI/CD pipelines, and production releases. Material is split into four short guides, each with a matching assessment.
 
-## Topics Covered
+## Learning Path
 
-| # | Topic | Focus |
-| --- | --- | --- |
-| 01 | Version control and Git concepts | Working tree, staging area, commits, branches, remotes, and Git versus GitHub |
-| 02 | Setup and repository basics | Git configuration, initialization, cloning, and repository status |
-| 03 | Daily change workflow | Inspecting diffs, staging, writing commits, and reviewing history |
-| 04 | Branching and integration | Branch creation, merge, rebase, conflict handling, and safe collaboration |
-| 05 | Remotes and synchronization | Fetch, pull, push, upstream branches, and divergence |
-| 06 | Investigation | Diff, log, show, blame, grep, and bisect for change analysis |
-| 07 | Undo and recovery | Restore, revert, reset, reflog, and clean, with risk guidance |
-| 08 | Temporary work and releases | Stash, tags, and release markers |
-| 09 | Ignore rules and secrets | `.gitignore`, tracked files, credential response, and secret prevention |
-| 10 | GitHub collaboration | Pull requests, reviews, branch protections, issues, Actions, and `gh` CLI |
-| 11 | Security | Authentication, least privilege, protected branches, CI permissions, and scanning |
-| 12 | Advanced workflows | Cherry-pick, interactive rebase, force-with-lease, submodules, and worktrees |
-| 13 | DevOps and CI/CD use cases | Deployment investigation, release workflows, reproducible checkouts, and CI history needs |
+| Order | Section | Guide | Assessment | Focus |
+| --- | --- | --- | --- | --- |
+| 1 | Basics | [Guide](01-basics/basics.md) | [Assessment](01-basics/basic-assessment.md) | Git concepts, setup, repositories, and cloning |
+| 2 | Intermediate | [Guide](02-intermediate/intermediate.md) | [Assessment](02-intermediate/intermediate-assessment.md) | Branches, remotes, history, recovery, releases, and GitHub collaboration |
+| 3 | Advanced | [Guide](03-advanced/advanced.md) | [Assessment](03-advanced/advanced-assessment.md) | Security, advanced workflows, CI/CD, and production operations |
+| 4 | Daily Commands | [Quick reference](04-daily-commands/daily-commands.md) | [Assessment](04-daily-commands/daily-commands-assessment.md) | Everyday commands, safe sequencing, and quick lookups |
 
 ## How to Use This Guide
 
-1. Read [git-and-github.md](git-and-github.md) in order, starting with the Git concepts and daily commands.
-2. Practice commands in a disposable repository before using them on shared or production branches.
-3. For each change, inspect `git status`, `git diff`, and `git diff --staged` before committing.
-4. Pay special attention to **Important** notes and recovery/security sections, which cover common DevOps and platform operations risks.
-5. Complete [assessment.md](assessment.md) after each major section; expand the answers to check your reasoning.
-6. Use local documentation (`git help <command>` or `git <command> -h`) and your team’s repository policy when options or workflows vary.
+1. Begin with **Basics** if Git is new to you. Move through Intermediate and Advanced in order.
+2. Read a section’s guide, then answer its assessment before expanding the answers.
+3. Use **Daily Commands** as a quick reference after learning the core workflows; follow its links and pointers for fuller explanations.
+4. Practice in a disposable repository before using commands that change shared branches or discard work.
+5. Before committing, inspect `git status`, `git diff`, and `git diff --staged` so you know which changes will be recorded.
+6. Follow your team’s branch, review, and release policies, especially for rebase, force push, credentials, and production changes.
 
 ## Learning Outcomes
 
-After completing the guide, you should be able to manage local changes and branches, collaborate through GitHub pull requests, diagnose repository and deployment history, select safe recovery commands, and apply Git practices that support secure, reviewable, reproducible releases.
+After completing the path, you should be able to manage local changes and branches, collaborate through GitHub pull requests, investigate repository and deployment history, choose safe recovery commands, and support secure, reviewable, reproducible releases.
