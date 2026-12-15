@@ -61,6 +61,79 @@ Answers are hidden by default - click a question to reveal the answer.
 ## Intermediate Level
 
 <details>
+<summary>Q. How can you launch an EC2 instance without a public IP?</summary>
+
+→ You can launch an EC2 instance in a private subnet without assigning a public IP.
+There are two ways to do this:
+- During EC2 launch, disable Auto-assign Public IP in network settings.
+- Configure the subnet's Auto-assign Public IPv4 setting as disabled.
+You should also ensure the instance has a private IP address and its security group allows only the required traffic.
+
+</details>
+
+<details>
+<summary>Q. What happens when an EC2 instance is launched without a public IP?</summary>
+
+→ The instance receives a private IP address.
+→ It cannot be accessed directly from the internet using a public IP.
+→ It can communicate with other resources inside the VPC, subject to routing and security rules.
+→ For outbound internet access, you can use a NAT Gateway.
+→ For administration, you can use AWS Systems Manager Session Manager or a bastion host.
+Example:
+Suppose you launch an EC2 instance hosting a backend application.
+The application needs to communicate with an RDS database but doesn't need direct internet access.
+You can keep the EC2 instance in a private subnet and allow communication with RDS through security group rules.
+
+</details>
+
+<details>
+<summary>Q. In which scenarios would you not launch an EC2 instance without a public IP?</summary>
+
+→ I would assign a public IP when the instance needs to be directly accessible from the internet.
+
+For example:
+- A public-facing web server that users access directly.
+- A development or testing server that requires direct internet access and doesn't have VPN, bastion, or Systems Manager access.
+- A standalone server that must provide a publicly reachable service without an internet-facing load balancer.
+However, in production, I generally prefer keeping EC2 instances private and exposing applications through an Application Load Balancer.
+
+</details>
+
+<details>
+<summary>Q. Difference between Security Groups and Network ACLs?</summary>
+
+→ Security Groups and Network ACLs are both used to secure AWS network traffic.
+
+- Security Groups work at the instance level and are stateful. They support only allow rules, so return traffic is automatically permitted.
+
+- Network ACLs work at the subnet level and are stateless. They support both allow and deny rules, and we must explicitly configure inbound and outbound rules, including return traffic.
+
+In production, I generally use Security Groups as the primary access control and NACLs as an additional subnet-level security layer.
+
+Interview tip: Remember this simple distinction:
+- Security Group = Instance-level, Stateful.
+- NACL = Subnet-level, Stateless.
+
+</details>
+
+<details>
+<summary>Q. How does IAM Role assumption work?</summary>
+
+→ IAM Role assumption allows users or applications to access AWS resources temporarily without using permanent access keys.
+
+We create an IAM Role with the required permissions and configure a trust policy to define who can assume it.
+When a user or application calls AssumeRole, AWS STS validates the request and provides temporary security credentials.
+For example, in a cross-account deployment, a GitHub Actions pipeline can assume a deployment role in another AWS account and deploy resources without storing permanent AWS credentials."
+
+Interview tip: Remember these three important terms:
+- Trust Policy: Who can assume the role?
+- Permission Policy: What can the role access?
+- AWS STS: Provides temporary credentials.
+Also remember: successful role assumption requires both an authorized trust relationship and permission for the caller to perform sts:AssumeRole (where applicable).
+
+</details>
+
+<details>
 <summary>1. How do you manage key rotation across Azure Key Vault and AWS Secrets Manager?</summary>
 
 → Use IAM roles instead of stored keys, private subnets for workloads, security groups with narrow rules, and monitoring for health and cost. Example: EC2 accesses S3 through its instance role and an S3 endpoint.
